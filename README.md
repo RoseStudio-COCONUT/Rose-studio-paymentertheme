@@ -25,7 +25,7 @@ For development, run `npm run dev petal-cloud` from the application root. Rebuil
 
 ## Included customer-facing pages
 
-This package includes themed views for the homepage, categories and products, product configuration/checkout, cart, dashboard, services, invoices and invoice transactions, account settings, authentication, and support tickets. It retains the upstream Livewire actions and backend-calculated prices, totals, payment status, and permissions.
+This package includes themed views for the homepage, categories and products, product configuration/checkout, cart, dashboard, services, invoices and invoice transactions, account settings, authentication, and support tickets. The storefront highlights only visible, currently available catalog products, and category pages support instant client-side search over their rendered products. Dashboard counters and shortcuts use the signed-in customer's actual services, invoices, and tickets. It retains upstream Livewire actions and backend-calculated prices, totals, payment status, and permissions.
 
 The inspected upstream route set does not include standalone order-history or transaction-history pages, and its theme has no separate knowledge-base route. Transactions are displayed on invoice details; no unsupported pages or fabricated customer data were added. Extension-provided service views continue to render through Paymenter's existing extension integration.
 

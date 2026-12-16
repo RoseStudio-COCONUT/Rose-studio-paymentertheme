@@ -1,4 +1,15 @@
-@php($primaryCategory = $categories->first())
+@php
+    $primaryCategory = $categories->first();
+    $featuredProducts = $categories
+        ->flatMap(function ($category) {
+            return $category->products->map(function ($product) use ($category) {
+                return ['category' => $category, 'product' => $product];
+            });
+        })
+        ->unique(fn ($item) => $item['product']->id)
+        ->filter(fn ($item) => !$item['product']->hidden && $item['product']->stock !== 0 && $item['product']->price()->available)
+        ->take(3);
+@endphp
 
 <div class="petal-home">
     <section class="petal-hero">
@@ -128,6 +139,51 @@
         </div>
         @endif
     </section>
+
+    @if ($featuredProducts->isNotEmpty())
+    <section class="container petal-section petal-featured">
+        <div class="petal-section__heading">
+            <div>
+                <p class="petal-eyebrow">Explore the catalog</p>
+                <h2>Available hosting.</h2>
+                <p>Products and prices are shown directly from the current catalog.</p>
+            </div>
+        </div>
+        <div class="petal-featured-grid">
+            @foreach ($featuredProducts as $item)
+            @php($product = $item['product'])
+            @php($category = $item['category'])
+            <article class="petal-featured-card">
+                <a href="{{ route('products.show', ['category' => $category->slug, 'product' => $product->slug]) }}" wire:navigate class="petal-featured-card__media">
+                    @if ($product->image)
+                    <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" loading="lazy">
+                    @else
+                    <span class="petal-featured-card__placeholder"><x-ri-server-line class="size-8" /></span>
+                    @endif
+                    <span class="petal-featured-card__category">{{ $category->name }}</span>
+                </a>
+                <div class="petal-featured-card__body">
+                    <div class="petal-featured-card__heading">
+                        <h3>{{ $product->name }}</h3>
+                        <span class="petal-stock-indicator"><span></span> Available</span>
+                    </div>
+                    @if ($product->description)
+                    <p>{{ \Illuminate\Support\Str::limit(strip_tags($product->description), 110) }}</p>
+                    @else
+                    <p>See product details and available configuration options.</p>
+                    @endif
+                    <div class="petal-featured-card__footer">
+                        <span class="petal-featured-card__price">{{ $product->price()->formatted->price }}</span>
+                        <a href="{{ route('products.show', ['category' => $category->slug, 'product' => $product->slug]) }}" wire:navigate class="petal-featured-card__link">
+                            View details <x-ri-arrow-right-line class="size-4" />
+                        </a>
+                    </div>
+                </div>
+            </article>
+            @endforeach
+        </div>
+    </section>
+    @endif
 
     <section class="petal-benefits">
         <div class="container petal-section">

@@ -1,101 +1,145 @@
-<div class="container mt-14">
+<div class="container mt-14 petal-catalog"
+    x-data="{
+        query: '',
+        matches(card) {
+            return !this.query.trim() || card.dataset.search.includes(this.query.trim().toLowerCase())
+        },
+        visibleCount() {
+            return [...this.$refs.productCards.querySelectorAll('[data-product-card]')].filter(card => this.matches(card)).length
+        }
+    }">
     <div class="flex flex-col md:grid md:grid-cols-4 gap-4">
         <div class="flex flex-col gap-2">
-            <div class="mx-auto container">
+            <div class="petal-catalog__intro">
+                <p class="petal-eyebrow">Petal Cloud catalog</p>
                 <h1 class="text-3xl font-bold">{{ $category->name }}</h1>
+                @if ($category->description)
                 <article class="prose dark:prose-invert">
                     {!! $category->description !!}
                 </article>
+                @endif
             </div>
-            <div class="flex flex-col bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-4 rounded-lg">
+            <nav aria-label="Product categories" class="petal-category-nav">
+                <h2>Categories</h2>
                 @foreach ($categories as $ccategory)
-                <!-- List all categories simple under each other -->
                 <a href="{{ route('category.show', ['category' => $ccategory->slug]) }}" wire:navigate
-                    @if ($category->id == $ccategory->id) class="font-bold" @endif>
-                    {{ $ccategory->name }}
+                    @if ($category->id == $ccategory->id) aria-current="page" @endif>
+                    <span>{{ $ccategory->name }}</span>
+                    @if ($category->id == $ccategory->id)
+                    <x-ri-arrow-right-s-line class="size-4" aria-hidden="true" />
+                    @endif
+                </a>
+                @endforeach
+            </nav>
+        </div>
+
+        <div class="flex flex-col gap-6 col-span-3">
+            @if ($childCategories->isNotEmpty())
+            <div class="petal-subcategory-grid">
+                @foreach ($childCategories as $childCategory)
+                <a href="{{ route('category.show', ['category' => $childCategory->slug]) }}" wire:navigate class="petal-subcategory-card">
+                    @if ($childCategory->image)
+                    <img src="{{ Storage::url($childCategory->image) }}" alt="" loading="lazy">
+                    @else
+                    <span class="petal-category-card__icon"><x-ri-folder-3-line class="size-5" /></span>
+                    @endif
+                    <span class="petal-subcategory-card__body">
+                        <span class="petal-subcategory-card__title">{{ $childCategory->name }}</span>
+                        @if (theme('show_category_description', true) && $childCategory->description)
+                        <span class="petal-subcategory-card__description">{{ \Illuminate\Support\Str::limit(strip_tags($childCategory->description), 90) }}</span>
+                        @endif
+                    </span>
+                    <x-ri-arrow-right-line class="size-4 petal-subcategory-card__arrow" aria-hidden="true" />
                 </a>
                 @endforeach
             </div>
-        </div>
-        <div class="flex flex-col gap-6 col-span-3">
-            @if (count($childCategories) >= 1)
-            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 h-fit">
-                @foreach ($childCategories as $childCategory)
-                <div class="flex flex-col bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-4 rounded-lg">
-                    @if(theme('small_images', false))
-                    <div class="flex gap-x-3 items-center">
-                        @endif
-                        @if ($childCategory->image)
-                        <img src="{{ Storage::url($childCategory->image) }}" alt="{{ $childCategory->name }}"
-                            class="aspect-square rounded-md {{ theme('small_images', false) ? 'w-14 h-fit' : 'w-full object-cover object-center' }}">
-                        @endif
-                        <h2 class="text-xl font-bold">{{ $childCategory->name }}</h2>
-                        @if(theme('small_images', false))
-                    </div>
-                    @endif
-                    @if(theme('show_category_description', true))
-                    <article class="mt-2 prose dark:prose-invert">
-                        {!! $childCategory->description !!}
-                    </article>
-                    @endif
-                    <a href="{{ route('category.show', ['category' => $childCategory->slug]) }}" wire:navigate class="mt-2">
-                        <x-button.primary>
-                            {{ __('common.button.view') }}
-                        </x-button.primary>
-                    </a>
+            @endif
+
+            @if ($products->isNotEmpty())
+            <div class="petal-catalog__toolbar">
+                <div role="search" class="petal-search">
+                    <x-ri-search-line class="size-5" aria-hidden="true" />
+                    <label class="sr-only" for="product-search">Search products in {{ $category->name }}</label>
+                    <input id="product-search" x-ref="searchInput" type="search" x-model.debounce.150ms="query"
+                        placeholder="Search products..." autocomplete="off">
+                    <button type="button" x-show="query" x-cloak @click="query = ''; $refs.searchInput.focus()"
+                        aria-label="Clear product search">
+                        <x-ri-close-line class="size-4" aria-hidden="true" />
+                    </button>
                 </div>
-                @endforeach
+                <p class="petal-catalog__result-count" aria-live="polite">
+                    <span x-text="query ? visibleCount() : {{ $products->count() }}">{{ $products->count() }}</span>
+                    <span x-text="query ? (visibleCount() === 1 ? 'product' : 'products') : '{{ $products->count() === 1 ? 'product' : 'products' }}'">
+                        {{ $products->count() === 1 ? 'product' : 'products' }}
+                    </span>
+                </p>
             </div>
             @endif
-            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4 h-fit">
+
+            <div x-ref="productCards" class="petal-product-grid">
                 @foreach ($products as $product)
-                <div class="flex flex-col bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-4 rounded-lg">
-                    @if(theme('small_images', false))
-                    <div class="flex gap-x-3 items-center">
-                        @endif
+                <article data-product-card
+                    data-search="{{ \Illuminate\Support\Str::lower($product->name . ' ' . strip_tags($product->description ?? '')) }}"
+                    x-show="matches($el)" class="petal-product-card">
+                    <a href="{{ route('products.show', ['category' => $category, 'product' => $product->slug]) }}"
+                        wire:navigate class="petal-product-card__media"
+                        aria-label="View product details: {{ $product->name }}">
                         @if ($product->image)
-                        <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}"
-                            class="aspect-square rounded-md {{ theme('small_images', false) ? 'w-14 h-fit' : 'w-full object-cover object-center' }}">
-                        @endif
-                        <h2 class="text-xl font-bold">{{ $product->name }}</h2>
-                        @if(theme('small_images', false))
-                    </div>
-                    @endif
-                    @if(theme('direct_checkout', false) && $product->description)
-                    <article class="prose dark:prose-invert">
-                        {!! $product->description !!}
-                    </article>
-                    @endif
-                    <h3 class="text-lg font-semibold mb-2">
-                        {{ $product->price()->formatted->price }}
-                    </h3>
-                    <div class="mt-auto pt-2 flex items-center gap-2">
-                        @if($product->stock !== 0 && $product->price()->available && theme('direct_checkout', false))
-                        <a href="{{ route('products.checkout', ['category' => $product->category, 'product' => $product->slug]) }}"
-                            wire:navigate class="flex-grow">
-                            <x-button.primary class="w-full">
-                                {{ __('product.add_to_cart') }}
-                            </x-button.primary>
-                        </a>
+                        <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" loading="lazy">
                         @else
-                        <a href="{{ route('products.show', ['category' => $product->category, 'product' => $product->slug]) }}"
-                            wire:navigate class="flex-grow">
-                            <x-button.primary class="w-full">
-                                {{ __('common.button.view') }}
-                            </x-button.primary>
-                        </a>
-                        @if ($product->stock !== 0 && $product->price()->available)
-                        <a href="{{ route('products.checkout', ['category' => $category, 'product' => $product->slug]) }}"
-                            wire:navigate>
-                            <x-button.secondary>
-                                <x-ri-shopping-bag-4-fill class="size-6" />
-                            </x-button.secondary>
-                        </a>
+                        <span class="petal-product-card__placeholder"><x-ri-server-line class="size-7" /></span>
                         @endif
+                        @if ($product->stock === 0)
+                        <span class="petal-stock-indicator petal-stock-indicator--unavailable">
+                            <span></span>{{ __('product.out_of_stock', ['product' => $product->name]) }}
+                        </span>
+                        @elseif($product->stock > 0)
+                        <span class="petal-stock-indicator"><span></span>{{ __('product.in_stock') }}</span>
                         @endif
+                    </a>
+                    <div class="petal-product-card__body">
+                        <div>
+                            <h2>{{ $product->name }}</h2>
+                            @if ($product->description)
+                            <p>{{ \Illuminate\Support\Str::limit(strip_tags($product->description), 105) }}</p>
+                            @else
+                            <p>View product details and available configuration options.</p>
+                            @endif
+                        </div>
+                        <div class="petal-product-card__footer">
+                            <span class="petal-product-card__price">{{ $product->price()->formatted->price }}</span>
+                            <div class="petal-product-card__actions">
+                                @if ($product->stock !== 0 && $product->price()->available && theme('direct_checkout', false))
+                                <a href="{{ route('products.checkout', ['category' => $category, 'product' => $product->slug]) }}"
+                                    wire:navigate>
+                                    <x-button.primary class="!w-auto">{{ __('product.add_to_cart') }}</x-button.primary>
+                                </a>
+                                @else
+                                <a href="{{ route('products.show', ['category' => $category, 'product' => $product->slug]) }}"
+                                    wire:navigate>
+                                    <x-button.primary class="!w-auto">{{ __('common.button.view') }}</x-button.primary>
+                                </a>
+                                @if ($product->stock !== 0 && $product->price()->available)
+                                <a href="{{ route('products.checkout', ['category' => $category, 'product' => $product->slug]) }}"
+                                    wire:navigate>
+                                    <x-button.secondary aria-label="{{ __('product.add_to_cart') }}">
+                                        <x-ri-shopping-bag-4-fill class="size-5" />
+                                    </x-button.secondary>
+                                </a>
+                                @endif
+                                @endif
+                            </div>
+                        </div>
                     </div>
-                </div>
+                </article>
                 @endforeach
+            </div>
+
+            <div x-show="query.trim() && visibleCount() === 0" x-cloak class="petal-search-empty" role="status">
+                <x-ri-search-line class="size-6" aria-hidden="true" />
+                <h3>No matching products</h3>
+                <p>Try a different search term or clear your search.</p>
+                <button type="button" @click="query = ''" class="petal-search-empty__clear">Clear search</button>
             </div>
         </div>
     </div>
