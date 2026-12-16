@@ -1,0 +1,162 @@
+@php($primaryCategory = $categories->first())
+
+<div class="petal-home">
+    <section class="petal-hero">
+        <div class="container petal-hero__grid">
+            <div class="petal-hero__content">
+                <p class="petal-eyebrow">
+                    <span class="petal-eyebrow__dot" aria-hidden="true"></span>
+                    Hosting, made simple
+                </p>
+                <h1>More time for what you <span>build.</span></h1>
+                <div class="petal-hero__description">
+                    <article class="prose dark:prose-invert">
+                        {!! Str::markdown(theme('home_page_text', 'Hosting, made simple.'), [
+                            'allow_unsafe_links' => false,
+                            'renderer' => ['soft_break' => '<br>'],
+                        ]) !!}
+                    </article>
+                </div>
+                <div class="petal-hero__actions">
+                    <a href="{{ $primaryCategory ? route('category.show', ['category' => $primaryCategory->slug]) : '#hosting-categories' }}" @if($primaryCategory) wire:navigate @endif>
+                        <x-button.primary class="!w-auto">
+                            Explore hosting
+                            <x-ri-arrow-right-line class="size-4" />
+                        </x-button.primary>
+                    </a>
+                    @auth
+                    <a href="{{ route('dashboard') }}" wire:navigate class="petal-hero__secondary">
+                        Go to client area
+                        <x-ri-arrow-right-line class="size-4" />
+                    </a>
+                    @else
+                    <a href="{{ route('login') }}" wire:navigate class="petal-hero__secondary">
+                        Sign in
+                    </a>
+                    @endauth
+                </div>
+                <div class="petal-hero__proof">
+                    <span><x-ri-checkbox-circle-line class="size-4" /> Clear product options</span>
+                    <span><x-ri-checkbox-circle-line class="size-4" /> Billing in one place</span>
+                </div>
+            </div>
+
+            <div class="petal-hero__visual" aria-hidden="true">
+                <div class="petal-orbit petal-orbit--outer"></div>
+                <div class="petal-orbit petal-orbit--inner"></div>
+                <div class="petal-cloud-card">
+                    <div class="petal-cloud-card__top">
+                        <span class="petal-cloud-mark"><x-logo class="size-7 text-primary" /></span>
+                        <span class="petal-cloud-card__label">PETAL CLOUD</span>
+                        <span class="petal-cloud-card__dots">•••</span>
+                    </div>
+                    <div class="petal-cloud-card__body">
+                        <span class="petal-cloud-card__caption">Your next project</span>
+                        <span class="petal-cloud-card__title">Starts here.</span>
+                        <div class="petal-cloud-card__rule"></div>
+                        <div class="petal-cloud-card__row">
+                            <span class="petal-cloud-card__icon"><x-ri-server-line class="size-4" /></span>
+                            <span>Choose a hosting plan</span>
+                            <x-ri-arrow-right-line class="size-4 ml-auto text-muted" />
+                        </div>
+                        <div class="petal-cloud-card__row">
+                            <span class="petal-cloud-card__icon petal-cloud-card__icon--purple"><x-ri-settings-3-line class="size-4" /></span>
+                            <span>Configure what you need</span>
+                            <x-ri-arrow-right-line class="size-4 ml-auto text-muted" />
+                        </div>
+                        <div class="petal-cloud-card__row">
+                            <span class="petal-cloud-card__icon petal-cloud-card__icon--green"><x-ri-shield-check-line class="size-4" /></span>
+                            <span>Manage it from your account</span>
+                            <x-ri-arrow-right-line class="size-4 ml-auto text-muted" />
+                        </div>
+                    </div>
+                </div>
+                <div class="petal-float-card petal-float-card--top">
+                    <x-ri-flashlight-line class="size-4 text-primary" />
+                    <span>Made for your next idea</span>
+                </div>
+                @if (!config('settings.tickets_disabled', false))
+                <div class="petal-float-card petal-float-card--bottom">
+                    <x-ri-customer-service-2-line class="size-4 text-secondary" />
+                    <span>Support when you need it</span>
+                </div>
+                @endif
+            </div>
+        </div>
+        <div class="petal-hero__fade"></div>
+    </section>
+
+    <section id="hosting-categories" class="container petal-section">
+        <div class="petal-section__heading">
+            <div>
+                <p class="petal-eyebrow">Find your fit</p>
+                <h2>Hosting for what’s next.</h2>
+                <p>Explore the services currently available from Petal Cloud.</p>
+            </div>
+            @if ($categories->isNotEmpty())
+            <a href="{{ route('category.show', ['category' => $primaryCategory->slug]) }}" wire:navigate class="petal-text-link">
+                Browse hosting <x-ri-arrow-right-line class="size-4" />
+            </a>
+            @endif
+        </div>
+
+        @if ($categories->isNotEmpty())
+        <div class="petal-category-grid">
+            @foreach ($categories as $category)
+            <a href="{{ route('category.show', ['category' => $category->slug]) }}" wire:navigate class="petal-category-card">
+                @if ($category->image)
+                <img src="{{ Storage::url($category->image) }}" alt="{{ $category->name }}" class="petal-category-card__image">
+                @else
+                <span class="petal-category-card__icon"><x-ri-cloud-line class="size-6" /></span>
+                @endif
+                <span class="petal-category-card__body">
+                    <span class="petal-category-card__title">{{ $category->name }}</span>
+                    @if(theme('show_category_description', true) && $category->description)
+                    <span class="petal-category-card__description">{{ \Illuminate\Support\Str::limit(strip_tags($category->description), 150) }}</span>
+                    @else
+                    <span class="petal-category-card__description">View available products and options.</span>
+                    @endif
+                </span>
+                <span class="petal-category-card__arrow"><x-ri-arrow-right-line class="size-4" /></span>
+            </a>
+            @endforeach
+        </div>
+        @else
+        <div class="petal-empty-catalog">
+            <x-ri-inbox-2-line class="size-6" />
+            <p>Hosting products will appear here when they’re added to the catalog.</p>
+        </div>
+        @endif
+    </section>
+
+    <section class="petal-benefits">
+        <div class="container petal-section">
+            <div class="petal-section__heading">
+                <div>
+                    <p class="petal-eyebrow">A better way to manage hosting</p>
+                    <h2>The essentials, all in one place.</h2>
+                </div>
+            </div>
+            <div class="petal-benefit-grid">
+                <article class="petal-benefit-card">
+                    <span class="petal-benefit-card__icon"><x-ri-layout-grid-line class="size-5" /></span>
+                    <h3>Choose with clarity</h3>
+                    <p>Compare available products, billing options, and configurations before you order.</p>
+                </article>
+                <article class="petal-benefit-card">
+                    <span class="petal-benefit-card__icon petal-benefit-card__icon--purple"><x-ri-bill-line class="size-5" /></span>
+                    <h3>Billing made simple</h3>
+                    <p>Keep invoices, payment status, and service details together in your client area.</p>
+                </article>
+                @if (!config('settings.tickets_disabled', false))
+                <article class="petal-benefit-card">
+                    <span class="petal-benefit-card__icon petal-benefit-card__icon--green"><x-ri-customer-service-2-line class="size-5" /></span>
+                    <h3>Help close at hand</h3>
+                    <p>Open a support ticket and follow the conversation from your account.</p>
+                </article>
+                @endif
+            </div>
+        </div>
+    </section>
+    {!! hook('pages.home') !!}
+</div>
