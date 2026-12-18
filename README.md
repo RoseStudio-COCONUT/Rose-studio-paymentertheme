@@ -10,6 +10,16 @@ The theme was built against the current Paymenter `master` architecture: Laravel
 
 ## Install
 
+From the Paymenter application root (the directory containing `artisan` and `package.json`), you can run the installer directly from GitHub:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/RoseStudio-COCONUT/Rose-studio-paymentertheme/main/install.sh | bash
+```
+
+The script backs up any existing `themes/petal-cloud`, downloads the latest theme, and runs the Paymenter theme build. It requires `curl`, `unzip`, `npm`, and the app's installed dependencies. The backup is kept in place for rollback.
+
+To review the script before running it, download it first with `curl -fsSLo install-petal-cloud.sh https://raw.githubusercontent.com/RoseStudio-COCONUT/Rose-studio-paymentertheme/main/install.sh`, inspect it, then run `bash install-petal-cloud.sh`.
+
 1. Copy the theme files (`css/`, `js/`, `views/`, `theme.php`, and `vite.config.js`) into `themes/petal-cloud/` in the Paymenter application. Do not copy this repository's `.git` metadata. Keep the directory name `petal-cloud`; the Vite config and built asset path use it.
 2. From the Paymenter application root, build the theme with the project's installed dependencies:
 
