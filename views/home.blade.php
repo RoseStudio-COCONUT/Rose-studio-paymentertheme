@@ -55,6 +55,19 @@
         @endauth
     </header>
 
+    @if ($categories->isNotEmpty())
+    <nav class="petal-shop__categories" aria-label="Shop categories">
+        <button type="button" @click="category = ''"
+            :class="category === '' ? 'is-active' : ''">All products</button>
+        @foreach ($categories as $category)
+        <button type="button" @click="category = '{{ $category->id }}'"
+            :class="category === '{{ $category->id }}' ? 'is-active' : ''">
+            {{ $category->name }}
+        </button>
+        @endforeach
+    </nav>
+    @endif
+
     @if ($shopProducts->isNotEmpty())
     <div class="petal-catalog__toolbar petal-shop__toolbar">
         <div class="petal-catalog__controls">

@@ -1,50 +1,82 @@
-<div class="container mt-14 space-y-4">
+<div class="container mt-14 petal-account-page">
     <x-navigation.breadcrumb />
-    @forelse ($services as $service)
-    <a href="{{ route('services.show', $service) }}" wire:navigate>
-        <div class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-4 rounded-lg mb-4">
-        <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-3">
-            <div class="bg-secondary/10 p-2 rounded-lg">
-                <x-ri-instance-line class="size-5 text-secondary" />
-            </div>
-            <span class="font-medium">{{ $service->label }}</span>
-            </div>
-            <div class="size-5 rounded-md p-0.5
-                @if ($service->status == 'active') text-success bg-success/20
-                @elseif($service->status == 'suspended' || $service->status == 'cancelled') text-inactive bg-inactive/20
-                @else text-warning bg-warning/20
-                @endif">
-                @if ($service->status == 'active')
-                    <x-ri-checkbox-circle-fill />
-                @elseif($service->status == 'suspended' || $service->status == 'cancelled')
-                    <x-ri-forbid-fill />
-                @elseif($service->status == 'pending')
-                    <x-ri-error-warning-fill />
-                @endif
-            </div>
+    <header class="petal-page-heading">
+        <div>
+            <p class="petal-panel__eyebrow">{{ theme('brand_name', 'Petal Cloud') }} / Account</p>
+            <h1>{{ __('services.services') }}</h1>
+            <p>View your services, renewal dates, and current status.</p>
         </div>
-        <div class="text-base text-sm flex gap-1">
-            {{
-                in_array($service->plan->type, ['recurring']) ?  __('services.every_period', [
-                'period' => $service->plan->billing_period > 1 ? $service->plan->billing_period : '',
-                'unit' => trans_choice(__('services.billing_cycles.' . $service->plan->billing_unit),
-                $service->plan->billing_period)
-                ]) : '' }}
-                @if($service->expires_at && $service->expires_at > now())
-                -  {{ __('services.renews_in') }}
-                <x-tooltip :message="$service->expires_at->format('M d, Y')">
-                    {{ $service->expires_at->longAbsoluteDiffForHumans() }}
-                </x-tooltip>
-                @endif
-            </div>
-        </div>
-    </a>
-    @empty
-    <div class="bg-background-secondary border border-neutral p-4 rounded-lg">
-        <p class="text-base text-sm">{{ __('services.no_services') }}</p>
-    </div>
-    @endforelse
+        <a href="{{ route('home') }}" wire:navigate class="petal-dashboard__browse">
+            <x-ri-add-line class="size-4" /> Browse hosting
+        </a>
+    </header>
 
-    {{ $services->links() }}
+    <section class="petal-panel">
+        @forelse ($services as $service)
+        @if ($loop->first)
+        <div class="petal-table-wrap">
+            <table class="petal-data-table petal-account-table">
+                <thead>
+                    <tr>
+                        <th scope="col">Service</th>
+                        <th scope="col">{{ __('services.status') }}</th>
+                        <th scope="col">{{ __('services.price') }}</th>
+                        <th scope="col">{{ __('services.renews_on') }}</th>
+                        <th scope="col"><span class="sr-only">{{ __('services.actions') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+        @endif
+                    <tr>
+                        <td>
+                            <a href="{{ route('services.show', $service) }}" wire:navigate class="petal-table__primary">
+                                {{ $service->label }}
+                            </a>
+                            <span class="petal-table__secondary">{{ $service->product->name }}</span>
+                        </td>
+                        <td>
+                            @if($service->cancellation && $service->status == 'active')
+                            <span class="petal-status petal-status--pending"><span></span>{{ __('services.statuses.cancellation_pending') }}</span>
+                            @else
+                            <span class="petal-status petal-status--{{ \Illuminate\Support\Str::slug($service->status) }}">
+                                <span></span>{{ __('services.statuses.' . $service->status) }}
+                            </span>
+                            @endif
+                        </td>
+                        <td class="petal-table__amount">{{ $service->formattedPrice }}</td>
+                        <td>
+                            @if($service->expires_at && $service->expires_at > now())
+                            <x-tooltip :message="$service->expires_at->format('M j, Y')">
+                                {{ $service->expires_at->longAbsoluteDiffForHumans() }}
+                            </x-tooltip>
+                            @elseif($service->expires_at)
+                            {{ $service->expires_at->format('M j, Y') }}
+                            @else
+                            <span class="text-muted">—</span>
+                            @endif
+                        </td>
+                        <td>
+                            <a href="{{ route('services.show', $service) }}" wire:navigate class="petal-table__action">
+                                Manage <x-ri-arrow-right-line class="size-4" />
+                            </a>
+                        </td>
+                    </tr>
+        @if ($loop->last)
+                </tbody>
+            </table>
+        </div>
+        @endif
+        @empty
+        <div class="petal-panel__empty petal-account-empty">
+            <span class="petal-panel__empty-icon"><x-ri-server-line class="size-5" /></span>
+            <div>
+                <h3>{{ __('services.no_services') }}</h3>
+                <p>When you order hosting, your services will be listed here.</p>
+            </div>
+            <a href="{{ route('home') }}" wire:navigate class="petal-text-link">Browse hosting <x-ri-arrow-right-line class="size-4" /></a>
+        </div>
+        @endforelse
+    </section>
+
+    <div class="petal-pagination">{{ $services->links() }}</div>
 </div>

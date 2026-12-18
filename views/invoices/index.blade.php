@@ -1,44 +1,71 @@
-<div class="container mt-14 space-y-4">
+<div class="container mt-14 petal-account-page">
     <x-navigation.breadcrumb />
+    <header class="petal-page-heading">
+        <div>
+            <p class="petal-panel__eyebrow">{{ theme('brand_name', 'Petal Cloud') }} / Account</p>
+            <h1>{{ __('invoices.invoices') }}</h1>
+            <p>Review invoice totals, due dates, and payment status.</p>
+        </div>
+    </header>
 
-    @forelse ($invoices as $invoice)
-    <a href="{{ route('invoices.show', $invoice) }}" wire:navigate>
-        <div class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral p-4 rounded-lg mb-4">
-        <div class="flex items-center justify-between mb-2">
-            <div class="flex items-center gap-3">
-            <div class="bg-secondary/10 p-2 rounded-lg">
-                <x-ri-bill-line class="size-5 text-secondary" />
-            </div>
-            <span class="font-medium">{{ !$invoice->number && config('settings.invoice_proforma', false) ? __('invoices.proforma_invoice', ['id' => $invoice->id]) : __('invoices.invoice', ['id' => $invoice->number]) }}</span>
-            <span class="text-base/50 font-semibold">
-                <x-ri-circle-fill class="size-1 text-base/20" />
-            </span>
-            <span class="text-base text-sm">{{ $invoice->formattedTotal }}</span>
-            </div>
-            <div class="size-5 rounded-md p-0.5
-                @if ($invoice->status == 'paid') text-success bg-success/20
-                @elseif($invoice->status == 'cancelled') text-info bg-info/20
-                @else text-warning bg-warning/20
-                @endif">
-                @if ($invoice->status == 'paid')
-                    <x-ri-checkbox-circle-fill />
-                @elseif($invoice->status == 'cancelled')
-                    <x-ri-forbid-fill />
-                @elseif($invoice->status == 'pending')
-                    <x-ri-error-warning-fill />
-                @endif
+    <section class="petal-panel">
+        @forelse ($invoices as $invoice)
+        @if ($loop->first)
+        <div class="petal-table-wrap">
+            <table class="petal-data-table petal-account-table">
+                <thead>
+                    <tr>
+                        <th scope="col">{{ __('invoices.invoice') }}</th>
+                        <th scope="col">{{ __('invoices.invoice_date') }}</th>
+                        <th scope="col">{{ __('invoices.due_date') }}</th>
+                        <th scope="col">{{ __('invoices.total') }}</th>
+                        <th scope="col">{{ __('invoices.status') }}</th>
+                        <th scope="col"><span class="sr-only">{{ __('common.button.view') }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+        @endif
+                    <tr>
+                        <td>
+                            <a href="{{ route('invoices.show', $invoice) }}" wire:navigate class="petal-table__primary">
+                                {{ !$invoice->number && config('settings.invoice_proforma', false) ? __('invoices.proforma_invoice', ['id' => $invoice->id]) : __('invoices.invoice', ['id' => $invoice->number]) }}
+                            </a>
+                        </td>
+                        <td>{{ $invoice->created_at->format('M j, Y') }}</td>
+                        <td>
+                            @if ($invoice->due_at)
+                            {{ $invoice->due_at->format('M j, Y') }}
+                            @else
+                            <span class="text-muted">—</span>
+                            @endif
+                        </td>
+                        <td class="petal-table__amount">{{ $invoice->formattedTotal }}</td>
+                        <td>
+                            <span class="petal-status petal-status--{{ \Illuminate\Support\Str::slug($invoice->status) }}">
+                                <span></span>{{ ucfirst($invoice->status) }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{{ route('invoices.show', $invoice) }}" wire:navigate class="petal-table__action">
+                                {{ __('common.button.view') }} <x-ri-arrow-right-line class="size-4" />
+                            </a>
+                        </td>
+                    </tr>
+        @if ($loop->last)
+                </tbody>
+            </table>
+        </div>
+        @endif
+        @empty
+        <div class="petal-panel__empty petal-account-empty">
+            <span class="petal-panel__empty-icon petal-panel__empty-icon--purple"><x-ri-receipt-line class="size-5" /></span>
+            <div>
+                <h3>{{ __('invoices.no_invoices') }}</h3>
+                <p>Your invoices will appear here when they are issued.</p>
             </div>
         </div>
-        @foreach ($invoice->items as $item)
-            <p class="text-base text-sm">{{ __('invoices.item') }}: {{ $item->description }} ({{ __('invoices.invoice_date')}}: {{ $invoice->created_at->format('d M Y') }})</p>
-        @endforeach
-        </div>
-    </a>
-    @empty
-    <div class="bg-background-secondary border border-neutral p-4 rounded-lg">
-        <p class="text-base text-sm">{{ __('invoices.no_invoices') }}</p>
-    </div>
-    @endforelse
+        @endforelse
+    </section>
 
-    {{ $invoices->links() }}
+    <div class="petal-pagination">{{ $invoices->links() }}</div>
 </div>

@@ -1,10 +1,10 @@
-<div class="container mt-14">
+<div class="container mt-14 petal-invoice-detail">
     <div @if ($checkPayment) wire:poll.5s="checkPaymentStatus" @endif>
         @if ($this->pay || $showPayModal)
         @include('invoices.partials.payment-modal')
         @endif
 
-        <div class="flex justify-end">
+        <div class="petal-invoice-download">
             <div class="max-w-[200px] w-full text-right">
                 <span class="cursor-pointer text-base underline" wire:click="downloadPDF">
                     <span wire:loading wire:target="downloadPDF">
@@ -17,7 +17,7 @@
             </div>
         </div>
 
-        <div class="bg-background-secondary border border-neutral p-12 rounded-lg mt-2">
+        <div class="bg-background-secondary border border-neutral p-12 rounded-lg mt-2 petal-invoice-paper">
             <h1 class="text-2xl font-bold sm:text-3xl">
                 {{ !$invoice->number && config('settings.invoice_proforma', false) ? __('invoices.proforma_invoice', ['id'
             => $invoice->id]) : __('invoices.invoice', ['id' => $invoice->number]) }}

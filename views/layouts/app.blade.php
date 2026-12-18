@@ -48,7 +48,7 @@
             return this.theme === 'dark' || (this.theme === 'system' && this.systemDark);
         }
     }"
-    :class="{'dark': isDark}"
+    :class="{'dark': isDark, 'petal-sidebar-collapsed': $store.layout.sidebarCollapsed}"
 >
     {!! hook('body') !!}
     <x-navigation />
@@ -56,7 +56,10 @@
         @if (isset($sidebar) && $sidebar)
         <x-navigation.sidebar title="$title" />
         @endif
-        <div class="{{ (isset($sidebar) && $sidebar) ? 'md:ml-64 rtl:ml-0 rtl:md:mr-64' : '' }} flex flex-col flex-grow overflow-auto">
+        <div class="flex flex-col flex-grow overflow-auto"
+            @if (isset($sidebar) && $sidebar)
+            :class="$store.layout.sidebarCollapsed ? 'md:ml-20 rtl:ml-0 rtl:md:mr-20' : 'md:ml-64 rtl:ml-0 rtl:md:mr-64'"
+            @endif>
             <main class="mt-16 grow">
                 @if (filled(theme('store_announcement', '')))
                 <aside class="petal-announcement" x-data="{ visible: true }" x-show="visible" role="status">

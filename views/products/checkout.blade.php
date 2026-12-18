@@ -1,7 +1,7 @@
-<div class="container mt-14 flex flex-col md:grid md:grid-cols-4 gap-6">
-    <div class="flex flex-col gap-4 w-full col-span-3">
+<div class="container mt-14 flex flex-col md:grid md:grid-cols-4 gap-6 petal-checkout">
+    <div class="flex flex-col gap-4 w-full col-span-3 petal-checkout__form">
         <h1 class="text-3xl font-bold">{{ $product->name }}</h1>
-        <div class="flex flex-row w-full gap-4">
+        <div class="flex flex-row w-full gap-4 petal-checkout__product-info">
             @if ($product->image)
                 <img src="{{ Storage::url($product->image) }}" alt="{{ $product->name }}" class="max-w-40">
             @endif

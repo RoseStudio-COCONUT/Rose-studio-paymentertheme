@@ -14,6 +14,10 @@ document.addEventListener('livewire:init', () => {
     })
 })
 
+Alpine.store('layout', {
+    sidebarCollapsed: false,
+})
+
 Alpine.store('notifications', {
     init () {
         Livewire.on('notify', e => {

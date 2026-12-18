@@ -107,7 +107,7 @@
                 </div>
                 @endif
                 <button
-                    @click="slideOverOpen = !slideOverOpen"
+                    @click="slideOverOpen = !slideOverOpen; $store.layout.sidebarCollapsed = false"
                     class="relative w-10 h-10 flex lg:hidden items-center justify-center rounded-lg hover:bg-neutral transition"
                     :aria-label="slideOverOpen ? 'Close menu' : 'Open menu'"
                     :aria-expanded="slideOverOpen.toString()"

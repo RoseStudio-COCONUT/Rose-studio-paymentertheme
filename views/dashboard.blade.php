@@ -5,18 +5,25 @@
     $openTickets = config('settings.tickets_disabled', false)
         ? 0
         : $account->tickets()->where('status', '!=', 'closed')->count();
+    $recentServices = $account->services()->with('product')->latest()->limit(5)->get();
+    $recentInvoices = $account->invoices()->latest()->limit(5)->get();
 @endphp
 
 <div class="container mt-14 petal-dashboard">
     <header class="petal-dashboard__welcome">
         <div>
-            <p class="petal-eyebrow">{{ theme('brand_name', 'Petal Cloud') }} client area</p>
+            <p class="petal-eyebrow">{{ theme('brand_name', 'Petal Cloud') }} / Overview</p>
             <h1>Welcome back, {{ $account->name }}.</h1>
             <p>{{ __('dashboard.dashboard_description') }}</p>
+            <p class="petal-dashboard__identity">
+                <x-ri-mail-line class="size-4" aria-hidden="true" />
+                {{ $account->email }}
+                <a href="{{ route('account') }}" wire:navigate>Account settings</a>
+            </p>
         </div>
         <a href="{{ route('home') }}" wire:navigate class="petal-dashboard__browse">
             <x-ri-add-line class="size-4" />
-            Explore hosting
+            Browse the shop
         </a>
     </header>
 
@@ -25,12 +32,14 @@
             <span class="petal-dashboard-stat__icon"><x-ri-server-line class="size-5" /></span>
             <span class="petal-dashboard-stat__label">{{ __('dashboard.active_services') }}</span>
             <span class="petal-dashboard-stat__value">{{ $activeServices }}</span>
+            <span class="petal-dashboard-stat__hint">View your services</span>
             <x-ri-arrow-right-line class="size-4 petal-dashboard-stat__arrow" aria-hidden="true" />
         </a>
         <a href="{{ route('invoices') }}" wire:navigate class="petal-dashboard-stat">
             <span class="petal-dashboard-stat__icon petal-dashboard-stat__icon--purple"><x-ri-receipt-line class="size-5" /></span>
             <span class="petal-dashboard-stat__label">{{ __('dashboard.unpaid_invoices') }}</span>
             <span class="petal-dashboard-stat__value">{{ $pendingInvoices }}</span>
+            <span class="petal-dashboard-stat__hint">Review your billing</span>
             <x-ri-arrow-right-line class="size-4 petal-dashboard-stat__arrow" aria-hidden="true" />
         </a>
         @if (!config('settings.tickets_disabled', false))
@@ -38,96 +47,162 @@
             <span class="petal-dashboard-stat__icon petal-dashboard-stat__icon--green"><x-ri-customer-service-2-line class="size-5" /></span>
             <span class="petal-dashboard-stat__label">{{ __('dashboard.open_tickets') }}</span>
             <span class="petal-dashboard-stat__value">{{ $openTickets }}</span>
+            <span class="petal-dashboard-stat__hint">See support conversations</span>
             <x-ri-arrow-right-line class="size-4 petal-dashboard-stat__arrow" aria-hidden="true" />
         </a>
         @endif
     </section>
 
-    <nav class="petal-dashboard__shortcuts" aria-label="Quick actions">
+    <nav class="petal-dashboard__shortcuts" aria-label="Quick access">
         <span>Quick access</span>
         <a href="{{ route('services') }}" wire:navigate><x-ri-server-line class="size-4" /> Services</a>
-        <a href="{{ route('invoices') }}" wire:navigate><x-ri-bill-line class="size-4" /> Billing</a>
+        <a href="{{ route('invoices') }}" wire:navigate><x-ri-bill-line class="size-4" /> Invoices</a>
         @if (!config('settings.tickets_disabled', false))
-        <a href="{{ route('tickets.create') }}" wire:navigate><x-ri-chat-new-line class="size-4" /> New support ticket</a>
+        <a href="{{ route('tickets.create') }}" wire:navigate><x-ri-chat-new-line class="size-4" /> Open a ticket</a>
         @endif
         <a href="{{ route('account') }}" wire:navigate><x-ri-user-settings-line class="size-4" /> Account settings</a>
     </nav>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mt-8 items-start petal-dashboard__content">
-        <div class="grid gap-8 items-start">
-            <section>
-                <div class="flex items-center justify-between mb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="bg-background-secondary border border-neutral p-2 rounded-lg">
-                            <x-ri-archive-stack-fill class="size-5" />
-                        </div>
-                        <h2 class="text-xl font-semibold">{{ __('dashboard.active_services') }}</h2>
-                    </div>
-                    <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-white">
-                        {{ $activeServices }}
-                    </span>
+    <div class="petal-dashboard__columns">
+        <section class="petal-panel petal-dashboard__recent">
+            <header class="petal-panel__header">
+                <div>
+                    <p class="petal-panel__eyebrow">Your hosting</p>
+                    <h2>Recent services</h2>
                 </div>
-                <div class="space-y-4">
-                    <livewire:services.widget status="active" />
-                </div>
-                <x-navigation.link class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral flex items-center justify-center rounded-lg"
-                    :href="route('services')">
-                    {{ __('dashboard.view_all') }}
-                    <x-ri-arrow-right-fill class="size-5" />
-                </x-navigation.link>
-            </section>
+                <a href="{{ route('services') }}" wire:navigate class="petal-text-link">
+                    View all <x-ri-arrow-right-line class="size-4" />
+                </a>
+            </header>
 
-            @if (!config('settings.tickets_disabled', false))
-            <section>
-                <div class="flex items-center justify-between mb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="bg-background-secondary border border-neutral p-2 rounded-lg">
-                            <x-ri-customer-service-fill class="size-5" />
-                        </div>
-                        <h2 class="text-xl font-semibold">{{ __('dashboard.open_tickets') }}</h2>
-                        <a href="{{ route('tickets.create') }}" wire:navigate aria-label="Create support ticket">
-                            <x-ri-add-fill class="size-5 h-5" />
-                        </a>
-                    </div>
-                    <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-white">
-                        {{ $openTickets }}
-                    </span>
+            @if ($recentServices->isNotEmpty())
+            <div class="petal-table-wrap">
+                <table class="petal-data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Service</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Renewal</th>
+                            <th scope="col"><span class="sr-only">Manage</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($recentServices as $service)
+                        <tr>
+                            <td>
+                                <a href="{{ route('services.show', $service) }}" wire:navigate class="petal-table__primary">
+                                    {{ $service->label }}
+                                </a>
+                                <span class="petal-table__secondary">{{ $service->product->name }}</span>
+                            </td>
+                            <td>
+                                <span class="petal-status petal-status--{{ \Illuminate\Support\Str::slug($service->status) }}">
+                                    <span></span>{{ ucfirst($service->status) }}
+                                </span>
+                            </td>
+                            <td>
+                                @if ($service->expires_at)
+                                {{ $service->expires_at->format('M j, Y') }}
+                                @else
+                                <span class="text-muted">—</span>
+                                @endif
+                            </td>
+                            <td>
+                                <a href="{{ route('services.show', $service) }}" wire:navigate class="petal-table__action">
+                                    Manage <x-ri-arrow-right-line class="size-4" />
+                                </a>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @else
+            <div class="petal-panel__empty">
+                <span class="petal-panel__empty-icon"><x-ri-server-line class="size-5" /></span>
+                <div>
+                    <h3>No services yet</h3>
+                    <p>Your hosting services will appear here after you place an order.</p>
                 </div>
-                <div class="space-y-4">
-                    <livewire:tickets.widget />
-                </div>
-                <x-navigation.link class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral flex items-center justify-center rounded-lg"
-                    :href="route('tickets')">
-                    {{ __('dashboard.view_all') }}
-                    <x-ri-arrow-right-fill class="size-5 h-5" />
-                </x-navigation.link>
-            </section>
+                <a href="{{ route('home') }}" wire:navigate class="petal-text-link">Browse plans <x-ri-arrow-right-line class="size-4" /></a>
+            </div>
             @endif
-        </div>
+        </section>
 
-        <div class="grid gap-8 items-start">
-            <section>
-                <div class="flex items-center justify-between mb-6">
-                    <div class="flex items-center gap-3">
-                        <div class="bg-background-secondary border border-neutral p-2 rounded-lg">
-                            <x-ri-receipt-fill class="size-5" />
-                        </div>
-                        <h2 class="text-xl font-semibold">{{ __('dashboard.unpaid_invoices') }}</h2>
-                    </div>
-                    <span class="bg-primary flex items-center justify-center font-semibold rounded-md size-5 text-sm text-white">
-                        {{ $pendingInvoices }}
-                    </span>
+        <section class="petal-panel petal-dashboard__recent">
+            <header class="petal-panel__header">
+                <div>
+                    <p class="petal-panel__eyebrow">Billing</p>
+                    <h2>Recent invoices</h2>
                 </div>
-                <div class="space-y-4">
-                    <livewire:invoices.widget :limit="3" />
+                <a href="{{ route('invoices') }}" wire:navigate class="petal-text-link">
+                    View all <x-ri-arrow-right-line class="size-4" />
+                </a>
+            </header>
+
+            @if ($recentInvoices->isNotEmpty())
+            <div class="petal-table-wrap">
+                <table class="petal-data-table">
+                    <thead>
+                        <tr>
+                            <th scope="col">Invoice</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">Status</th>
+                            <th scope="col"><span class="sr-only">View</span></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach ($recentInvoices as $invoice)
+                        <tr>
+                            <td>
+                                <a href="{{ route('invoices.show', $invoice) }}" wire:navigate class="petal-table__primary">
+                                    {{ !$invoice->number && config('settings.invoice_proforma', false) ? __('invoices.proforma_invoice', ['id' => $invoice->id]) : __('invoices.invoice', ['id' => $invoice->number]) }}
+                                </a>
+                                <span class="petal-table__secondary">{{ $invoice->created_at->format('M j, Y') }}</span>
+                            </td>
+                            <td class="petal-table__amount">{{ $invoice->formattedTotal }}</td>
+                            <td>
+                                <span class="petal-status petal-status--{{ \Illuminate\Support\Str::slug($invoice->status) }}">
+                                    <span></span>{{ ucfirst($invoice->status) }}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{{ route('invoices.show', $invoice) }}" wire:navigate class="petal-table__action">
+                                    View <x-ri-arrow-right-line class="size-4" />
+                                </a>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
+            @else
+            <div class="petal-panel__empty">
+                <span class="petal-panel__empty-icon petal-panel__empty-icon--purple"><x-ri-receipt-line class="size-5" /></span>
+                <div>
+                    <h3>No invoices yet</h3>
+                    <p>Your invoices will appear here when they are issued.</p>
                 </div>
-                <x-navigation.link class="bg-background-secondary hover:bg-background-secondary/80 border border-neutral flex items-center justify-center rounded-lg"
-                    :href="route('invoices')">
-                    {{ __('dashboard.view_all') }}
-                    <x-ri-arrow-right-fill class="size-5 h-5" />
-                </x-navigation.link>
-            </section>
-            {!! hook('pages.dashboard') !!}
-        </div>
+                <a href="{{ route('invoices') }}" wire:navigate class="petal-text-link">Billing history <x-ri-arrow-right-line class="size-4" /></a>
+            </div>
+            @endif
+        </section>
     </div>
+
+    @if (!config('settings.tickets_disabled', false))
+    <section class="petal-panel petal-dashboard__tickets">
+        <header class="petal-panel__header">
+            <div>
+                <p class="petal-panel__eyebrow">Customer care</p>
+                <h2>Support tickets</h2>
+            </div>
+            <a href="{{ route('tickets') }}" wire:navigate class="petal-text-link">
+                View all <x-ri-arrow-right-line class="size-4" />
+            </a>
+        </header>
+        <livewire:tickets.widget />
+    </section>
+    @endif
+
+    {!! hook('pages.dashboard') !!}
 </div>
