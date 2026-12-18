@@ -6,6 +6,51 @@ return [
 
     'settings' => [
         [
+            'name' => 'brand_name',
+            'label' => 'Brand Name',
+            'type' => 'text',
+            'default' => 'Petal Cloud',
+            'description' => 'Name shown in the storefront, browser title, and customer area',
+        ],
+        [
+            'name' => 'home_hero_eyebrow',
+            'label' => 'Homepage Hero Eyebrow',
+            'type' => 'text',
+            'default' => 'Hosting, made simple',
+        ],
+        [
+            'name' => 'home_hero_title',
+            'label' => 'Homepage Hero Heading',
+            'type' => 'text',
+            'default' => 'More time for what you',
+        ],
+        [
+            'name' => 'home_hero_highlight',
+            'label' => 'Homepage Hero Highlight',
+            'type' => 'text',
+            'default' => 'build.',
+        ],
+        [
+            'name' => 'home_hero_cta',
+            'label' => 'Homepage Primary Button',
+            'type' => 'text',
+            'default' => 'Explore hosting',
+        ],
+        [
+            'name' => 'store_announcement',
+            'label' => 'Store Announcement',
+            'type' => 'text',
+            'default' => '',
+            'description' => 'Optional message shown above the page content. Leave blank to hide it.',
+        ],
+        [
+            'name' => 'home_page_faq',
+            'label' => 'Homepage FAQ',
+            'type' => 'markdown',
+            'default' => '',
+            'description' => 'Optional FAQ content in Markdown. Leave blank to hide the section.',
+        ],
+        [
             'name' => 'direct_checkout',
             'label' => 'Direct Checkout',
             'type' => 'checkbox',

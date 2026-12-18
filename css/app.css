@@ -73,7 +73,7 @@ body > nav > div {
     margin-inline: auto;
 }
 
-svg[aria-label="Petal Cloud"] {
+svg[data-brand-mark] {
     color: hsl(var(--color-primary));
 }
 
@@ -160,6 +160,40 @@ main .prose {
 }
 
 main .prose :where(a):not(:where([class~="not-prose"] *)) {
+    color: hsl(var(--color-primary));
+}
+
+.petal-announcement {
+    display: flex;
+    width: min(100% - 2.5rem, 1320px);
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 auto 1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid hsl(var(--color-primary) / 0.24);
+    border-radius: 0.8rem;
+    background: hsl(var(--color-primary) / 0.08);
+    color: hsl(var(--color-base));
+    font-size: 0.88rem;
+}
+
+.petal-announcement p {
+    margin: 0;
+}
+
+.petal-announcement button {
+    display: grid;
+    width: 2rem;
+    height: 2rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 0.55rem;
+    color: hsl(var(--color-muted));
+}
+
+.petal-announcement button:hover {
+    background: hsl(var(--color-primary) / 0.1);
     color: hsl(var(--color-primary));
 }
 
@@ -606,6 +640,22 @@ footer {
     line-height: 1.65;
 }
 
+.petal-faq__content {
+    max-width: 860px;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border: 1px solid hsl(var(--color-neutral) / 0.72);
+    border-radius: 1rem;
+    background: hsl(var(--color-background-secondary) / 0.62);
+}
+
+.petal-faq__content > :first-child {
+    margin-top: 0;
+}
+
+.petal-faq__content > :last-child {
+    margin-bottom: 0;
+}
+
 /* Product discovery and purchase */
 .petal-featured-grid {
     display: grid;
@@ -930,6 +980,30 @@ footer {
     justify-content: space-between;
     gap: 1rem;
     margin-top: 0.5rem;
+}
+
+.petal-catalog__controls {
+    display: flex;
+    width: min(100%, 620px);
+    align-items: center;
+    gap: 0.65rem;
+}
+
+.petal-catalog__controls .petal-search {
+    width: auto;
+    flex: 1;
+}
+
+.petal-sort {
+    width: 11rem;
+    min-height: 2.9rem;
+    flex: 0 0 auto;
+    padding: 0.55rem 0.7rem;
+    border: 1px solid hsl(var(--color-neutral) / 0.85);
+    border-radius: 0.75rem;
+    background: hsl(var(--color-background-secondary) / 0.64);
+    color: hsl(var(--color-base));
+    font-size: 0.82rem;
 }
 
 .petal-search {
@@ -1530,6 +1604,14 @@ label {
     .petal-catalog__toolbar {
         align-items: flex-start;
         flex-direction: column;
+    }
+
+    .petal-catalog__controls {
+        width: 100%;
+    }
+
+    .petal-sort {
+        width: 10rem;
     }
 
     main .container {

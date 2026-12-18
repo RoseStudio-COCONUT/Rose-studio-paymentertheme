@@ -2,6 +2,7 @@
     @click="theme = theme === 'light' ? 'dark' : (theme === 'dark' ? 'system' : 'light')"
     type="button"
     class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-neutral transition text-base cursor-pointer"
+    :aria-label="'Theme: ' + theme + '. Activate to change theme.'"
     :title="theme === 'system' ? 'System' : (theme === 'dark' ? 'Dark' : 'Light')"
 >
     <template x-if="theme === 'light'">

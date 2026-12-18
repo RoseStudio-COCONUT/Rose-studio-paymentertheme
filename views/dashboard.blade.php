@@ -10,7 +10,7 @@
 <div class="container mt-14 petal-dashboard">
     <header class="petal-dashboard__welcome">
         <div>
-            <p class="petal-eyebrow">Petal Cloud client area</p>
+            <p class="petal-eyebrow">{{ theme('brand_name', 'Petal Cloud') }} client area</p>
             <h1>Welcome back, {{ $account->name }}.</h1>
             <p>{{ __('dashboard.dashboard_description') }}</p>
         </div>

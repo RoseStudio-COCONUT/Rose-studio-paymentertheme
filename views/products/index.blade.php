@@ -1,8 +1,18 @@
 <div class="container mt-14 petal-catalog"
     x-data="{
         query: '',
+        sortBy: 'recommended',
         matches(card) {
             return !this.query.trim() || card.dataset.search.includes(this.query.trim().toLowerCase())
+        },
+        sortProducts() {
+            const cards = [...this.$refs.productCards.querySelectorAll('[data-product-card]')]
+            if (this.sortBy === 'name') {
+                cards.sort((a, b) => a.dataset.name.localeCompare(b.dataset.name))
+            } else if (this.sortBy === 'available') {
+                cards.sort((a, b) => Number(b.dataset.available) - Number(a.dataset.available))
+            }
+            cards.forEach((card, index) => { card.style.order = index })
         },
         visibleCount() {
             return [...this.$refs.productCards.querySelectorAll('[data-product-card]')].filter(card => this.matches(card)).length
@@ -11,7 +21,7 @@
     <div class="flex flex-col md:grid md:grid-cols-4 gap-4">
         <div class="flex flex-col gap-2">
             <div class="petal-catalog__intro">
-                <p class="petal-eyebrow">Petal Cloud catalog</p>
+                <p class="petal-eyebrow">{{ theme('brand_name', 'Petal Cloud') }} catalog</p>
                 <h1 class="text-3xl font-bold">{{ $category->name }}</h1>
                 @if ($category->description)
                 <article class="prose dark:prose-invert">
@@ -57,15 +67,23 @@
 
             @if ($products->isNotEmpty())
             <div class="petal-catalog__toolbar">
-                <div role="search" class="petal-search">
-                    <x-ri-search-line class="size-5" aria-hidden="true" />
-                    <label class="sr-only" for="product-search">Search products in {{ $category->name }}</label>
-                    <input id="product-search" x-ref="searchInput" type="search" x-model.debounce.150ms="query"
-                        placeholder="Search products..." autocomplete="off">
-                    <button type="button" x-show="query" x-cloak @click="query = ''; $refs.searchInput.focus()"
-                        aria-label="Clear product search">
-                        <x-ri-close-line class="size-4" aria-hidden="true" />
-                    </button>
+                <div class="petal-catalog__controls">
+                    <div role="search" class="petal-search">
+                        <x-ri-search-line class="size-5" aria-hidden="true" />
+                        <label class="sr-only" for="product-search">Search products in {{ $category->name }}</label>
+                        <input id="product-search" x-ref="searchInput" type="search" x-model.debounce.150ms="query"
+                            placeholder="Search products..." autocomplete="off">
+                        <button type="button" x-show="query" x-cloak @click="query = ''; $refs.searchInput.focus()"
+                            aria-label="Clear product search">
+                            <x-ri-close-line class="size-4" aria-hidden="true" />
+                        </button>
+                    </div>
+                    <label class="sr-only" for="product-sort">Sort products</label>
+                    <select id="product-sort" x-model="sortBy" @change="$nextTick(() => sortProducts())" class="petal-sort">
+                        <option value="recommended">Recommended</option>
+                        <option value="name">Name: A to Z</option>
+                        <option value="available">Available first</option>
+                    </select>
                 </div>
                 <p class="petal-catalog__result-count" aria-live="polite">
                     <span x-text="query ? visibleCount() : {{ $products->count() }}">{{ $products->count() }}</span>
@@ -79,6 +97,8 @@
             <div x-ref="productCards" class="petal-product-grid">
                 @foreach ($products as $product)
                 <article data-product-card
+                    data-name="{{ \Illuminate\Support\Str::lower($product->name) }}"
+                    data-available="{{ $product->stock !== 0 && $product->price()->available ? '1' : '0' }}"
                     data-search="{{ \Illuminate\Support\Str::lower($product->name . ' ' . strip_tags($product->description ?? '')) }}"
                     x-show="matches($el)" class="petal-product-card">
                     <a href="{{ route('products.show', ['category' => $category, 'product' => $product->slug]) }}"

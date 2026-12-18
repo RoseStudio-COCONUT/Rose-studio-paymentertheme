@@ -5,11 +5,11 @@
                 <div class="flex flex-row gap-2">
                     <x-logo class="h-10" />
                     @if(theme('logo_display', 'logo-and-name') != 'logo-only')
-                    <span class="text-xl font-bold leading-none flex items-center">Petal Cloud</span>
+                    <span class="text-xl font-bold leading-none flex items-center">{{ theme('brand_name', 'Petal Cloud') }}</span>
                     @endif
                 </div>
                 <div class="text-sm text-base/70">
-                    {{ __('general.copyright', ['year' => date('Y'), 'app_name' => 'Petal Cloud']) }}
+                    {{ __('general.copyright', ['year' => date('Y'), 'app_name' => theme('brand_name', 'Petal Cloud')]) }}
                 </div>
                 {{-- Paymenter is free and opensource, removing this link is not cool --}}
             </div>

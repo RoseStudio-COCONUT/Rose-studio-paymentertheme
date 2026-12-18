@@ -17,9 +17,9 @@
             <div class="petal-hero__content">
                 <p class="petal-eyebrow">
                     <span class="petal-eyebrow__dot" aria-hidden="true"></span>
-                    Hosting, made simple
+                    {{ theme('home_hero_eyebrow', 'Hosting, made simple') }}
                 </p>
-                <h1>More time for what you <span>build.</span></h1>
+                <h1>{{ theme('home_hero_title', 'More time for what you') }} <span>{{ theme('home_hero_highlight', 'build.') }}</span></h1>
                 <div class="petal-hero__description">
                     <article class="prose dark:prose-invert">
                         {!! Str::markdown(theme('home_page_text', 'Hosting, made simple.'), [
@@ -31,7 +31,7 @@
                 <div class="petal-hero__actions">
                     <a href="{{ $primaryCategory ? route('category.show', ['category' => $primaryCategory->slug]) : '#hosting-categories' }}" @if($primaryCategory) wire:navigate @endif>
                         <x-button.primary class="!w-auto">
-                            Explore hosting
+                            {{ theme('home_hero_cta', 'Explore hosting') }}
                             <x-ri-arrow-right-line class="size-4" />
                         </x-button.primary>
                     </a>
@@ -58,7 +58,7 @@
                 <div class="petal-cloud-card">
                     <div class="petal-cloud-card__top">
                         <span class="petal-cloud-mark"><x-logo class="size-7 text-primary" /></span>
-                        <span class="petal-cloud-card__label">PETAL CLOUD</span>
+                        <span class="petal-cloud-card__label">{{ Str::upper(theme('brand_name', 'Petal Cloud')) }}</span>
                         <span class="petal-cloud-card__dots">•••</span>
                     </div>
                     <div class="petal-cloud-card__body">
@@ -102,7 +102,7 @@
             <div>
                 <p class="petal-eyebrow">Find your fit</p>
                 <h2>Hosting for what’s next.</h2>
-                <p>Explore the services currently available from Petal Cloud.</p>
+                <p>Explore the services currently available from {{ theme('brand_name', 'Petal Cloud') }}.</p>
             </div>
             @if ($categories->isNotEmpty())
             <a href="{{ route('category.show', ['category' => $primaryCategory->slug]) }}" wire:navigate class="petal-text-link">
@@ -214,5 +214,18 @@
             </div>
         </div>
     </section>
+    @if (filled(theme('home_page_faq', '')))
+    <section class="container petal-section petal-faq">
+        <div class="petal-section__heading">
+            <div>
+                <p class="petal-eyebrow">Good to know</p>
+                <h2>Frequently asked questions.</h2>
+            </div>
+        </div>
+        <article class="petal-faq__content prose dark:prose-invert">
+            {!! Str::markdown(theme('home_page_faq'), ['allow_unsafe_links' => false]) !!}
+        </article>
+    </section>
+    @endif
     {!! hook('pages.home') !!}
 </div>

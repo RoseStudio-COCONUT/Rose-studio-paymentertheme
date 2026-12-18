@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>
-        Petal Cloud
+        {{ theme('brand_name', 'Petal Cloud') }}
         @isset($title)
         - {{ $title }}
         @endisset
@@ -18,10 +18,8 @@
     @if (config('settings.favicon'))
     <link rel="icon" href="{{ Storage::url(config('settings.favicon')) }}">
     @endif
-    @isset($title)
-    <meta content="{{ isset($title) ? 'Petal Cloud - ' . $title : 'Petal Cloud' }}" property="og:title">
-    <meta content="{{ isset($title) ? 'Petal Cloud - ' . $title : 'Petal Cloud' }}" name="title">
-    @endisset
+    <meta content="{{ theme('brand_name', 'Petal Cloud') }}@isset($title) - {{ $title }}@endisset" property="og:title">
+    <meta content="{{ theme('brand_name', 'Petal Cloud') }}@isset($title) - {{ $title }}@endisset" name="title">
     @isset($description)
     <meta content="{{ $description }}" property="og:description">
     <meta content="{{ $description }}" name="description">
@@ -60,6 +58,14 @@
         @endif
         <div class="{{ (isset($sidebar) && $sidebar) ? 'md:ml-64 rtl:ml-0 rtl:md:mr-64' : '' }} flex flex-col flex-grow overflow-auto">
             <main class="mt-16 grow">
+                @if (filled(theme('store_announcement', '')))
+                <aside class="petal-announcement" x-data="{ visible: true }" x-show="visible" role="status">
+                    <p>{{ theme('store_announcement') }}</p>
+                    <button type="button" @click="visible = false" aria-label="Dismiss announcement">
+                        <x-ri-close-line class="size-4" aria-hidden="true" />
+                    </button>
+                </aside>
+                @endif
                 {{ $slot }}
             </main>
             <x-notification />

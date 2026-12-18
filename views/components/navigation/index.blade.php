@@ -14,7 +14,7 @@
                 <a href="{{ route('home') }}" class="flex flex-row items-center h-10 gap-2" wire:navigate>
                     <x-logo class="h-8" />
                     @if(theme('logo_display', 'logo-and-name') != 'logo-only')
-                    <span class="text-xl font-bold leading-none flex items-center">Petal Cloud</span>
+                    <span class="text-xl font-bold leading-none flex items-center">{{ theme('brand_name', 'Petal Cloud') }}</span>
                     @endif
                 </a>
                 <div class="md:flex hidden flex-row ml-6">
@@ -109,7 +109,9 @@
                 <button
                     @click="slideOverOpen = !slideOverOpen"
                     class="relative w-10 h-10 flex lg:hidden items-center justify-center rounded-lg hover:bg-neutral transition"
-                    aria-label="Toggle Menu">
+                    :aria-label="slideOverOpen ? 'Close menu' : 'Open menu'"
+                    :aria-expanded="slideOverOpen.toString()"
+                    aria-controls="mobile-navigation">
 
                     <span
                         x-show="!slideOverOpen"
@@ -145,6 +147,7 @@
                 x-show="slideOverOpen"
                 @keydown.window.escape="slideOverOpen=false"
                 x-cloak
+                id="mobile-navigation"
                 class="fixed left-0 right-0 top-16 w-full z-[99]"
                 style="height:calc(100dvh - 4rem);"
                 aria-modal="true"
