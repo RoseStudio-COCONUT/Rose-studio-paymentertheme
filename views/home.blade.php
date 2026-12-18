@@ -13,7 +13,7 @@
 
 <div class="petal-home">
     <section class="petal-hero">
-        <div class="container petal-hero__grid">
+        <div class="container petal-hero__grid @if (!theme('show_home_hero_visual', true)) petal-hero__grid--single @endif">
             <div class="petal-hero__content">
                 <p class="petal-eyebrow">
                     <span class="petal-eyebrow__dot" aria-hidden="true"></span>
@@ -37,21 +37,22 @@
                     </a>
                     @auth
                     <a href="{{ route('dashboard') }}" wire:navigate class="petal-hero__secondary">
-                        Go to client area
+                        {{ theme('home_hero_secondary_cta', 'Go to client area') }}
                         <x-ri-arrow-right-line class="size-4" />
                     </a>
                     @else
                     <a href="{{ route('login') }}" wire:navigate class="petal-hero__secondary">
-                        Sign in
+                        {{ theme('home_hero_guest_cta', 'Sign in') }}
                     </a>
                     @endauth
                 </div>
                 <div class="petal-hero__proof">
-                    <span><x-ri-checkbox-circle-line class="size-4" /> Clear product options</span>
-                    <span><x-ri-checkbox-circle-line class="size-4" /> Billing in one place</span>
+                    <span><x-ri-checkbox-circle-line class="size-4" /> {{ theme('home_hero_proof_one', 'Clear product options') }}</span>
+                    <span><x-ri-checkbox-circle-line class="size-4" /> {{ theme('home_hero_proof_two', 'Billing in one place') }}</span>
                 </div>
             </div>
 
+            @if (theme('show_home_hero_visual', true))
             <div class="petal-hero__visual" aria-hidden="true">
                 <div class="petal-orbit petal-orbit--outer"></div>
                 <div class="petal-orbit petal-orbit--inner"></div>
@@ -62,37 +63,38 @@
                         <span class="petal-cloud-card__dots">•••</span>
                     </div>
                     <div class="petal-cloud-card__body">
-                        <span class="petal-cloud-card__caption">Your next project</span>
-                        <span class="petal-cloud-card__title">Starts here.</span>
+                        <span class="petal-cloud-card__caption">{{ theme('home_hero_card_caption', 'Your next project') }}</span>
+                        <span class="petal-cloud-card__title">{{ theme('home_hero_card_title', 'Starts here.') }}</span>
                         <div class="petal-cloud-card__rule"></div>
                         <div class="petal-cloud-card__row">
                             <span class="petal-cloud-card__icon"><x-ri-server-line class="size-4" /></span>
-                            <span>Choose a hosting plan</span>
+                            <span>{{ theme('home_hero_card_step_one', 'Choose a hosting plan') }}</span>
                             <x-ri-arrow-right-line class="size-4 ml-auto text-muted" />
                         </div>
                         <div class="petal-cloud-card__row">
                             <span class="petal-cloud-card__icon petal-cloud-card__icon--purple"><x-ri-settings-3-line class="size-4" /></span>
-                            <span>Configure what you need</span>
+                            <span>{{ theme('home_hero_card_step_two', 'Configure what you need') }}</span>
                             <x-ri-arrow-right-line class="size-4 ml-auto text-muted" />
                         </div>
                         <div class="petal-cloud-card__row">
                             <span class="petal-cloud-card__icon petal-cloud-card__icon--green"><x-ri-shield-check-line class="size-4" /></span>
-                            <span>Manage it from your account</span>
+                            <span>{{ theme('home_hero_card_step_three', 'Manage it from your account') }}</span>
                             <x-ri-arrow-right-line class="size-4 ml-auto text-muted" />
                         </div>
                     </div>
                 </div>
                 <div class="petal-float-card petal-float-card--top">
                     <x-ri-flashlight-line class="size-4 text-primary" />
-                    <span>Made for your next idea</span>
+                    <span>{{ theme('home_hero_float_one', 'Made for your next idea') }}</span>
                 </div>
                 @if (!config('settings.tickets_disabled', false))
                 <div class="petal-float-card petal-float-card--bottom">
                     <x-ri-customer-service-2-line class="size-4 text-secondary" />
-                    <span>Support when you need it</span>
+                    <span>{{ theme('home_hero_float_two', 'Support when you need it') }}</span>
                 </div>
                 @endif
             </div>
+            @endif
         </div>
         <div class="petal-hero__fade"></div>
     </section>
@@ -100,13 +102,13 @@
     <section id="hosting-categories" class="container petal-section">
         <div class="petal-section__heading">
             <div>
-                <p class="petal-eyebrow">Find your fit</p>
-                <h2>Hosting for what’s next.</h2>
-                <p>Explore the services currently available from {{ theme('brand_name', 'Petal Cloud') }}.</p>
+                <p class="petal-eyebrow">{{ theme('home_categories_eyebrow', 'Find your fit') }}</p>
+                <h2>{{ theme('home_categories_title', 'Hosting for what’s next.') }}</h2>
+                <p>{{ theme('home_categories_description', 'Explore the services currently available from ' . theme('brand_name', 'Petal Cloud') . '.') }}</p>
             </div>
             @if ($categories->isNotEmpty())
             <a href="{{ route('category.show', ['category' => $primaryCategory->slug]) }}" wire:navigate class="petal-text-link">
-                Browse hosting <x-ri-arrow-right-line class="size-4" />
+            {{ theme('home_categories_link', 'Browse hosting') }} <x-ri-arrow-right-line class="size-4" />
             </a>
             @endif
         </div>
@@ -140,13 +142,13 @@
         @endif
     </section>
 
-    @if ($featuredProducts->isNotEmpty())
+    @if ($featuredProducts->isNotEmpty() && theme('show_home_featured_products', true))
     <section class="container petal-section petal-featured">
         <div class="petal-section__heading">
             <div>
-                <p class="petal-eyebrow">Explore the catalog</p>
-                <h2>Available hosting.</h2>
-                <p>Products and prices are shown directly from the current catalog.</p>
+                <p class="petal-eyebrow">{{ theme('home_featured_eyebrow', 'Explore the catalog') }}</p>
+                <h2>{{ theme('home_featured_title', 'Available hosting.') }}</h2>
+                <p>{{ theme('home_featured_description', 'Products and prices are shown directly from the current catalog.') }}</p>
             </div>
         </div>
         <div class="petal-featured-grid">
@@ -185,41 +187,43 @@
     </section>
     @endif
 
+    @if (theme('show_home_benefits', true))
     <section class="petal-benefits">
         <div class="container petal-section">
             <div class="petal-section__heading">
                 <div>
-                    <p class="petal-eyebrow">A better way to manage hosting</p>
-                    <h2>The essentials, all in one place.</h2>
+                    <p class="petal-eyebrow">{{ theme('home_benefits_eyebrow', 'A better way to manage hosting') }}</p>
+                    <h2>{{ theme('home_benefits_title', 'The essentials, all in one place.') }}</h2>
                 </div>
             </div>
             <div class="petal-benefit-grid">
                 <article class="petal-benefit-card">
                     <span class="petal-benefit-card__icon"><x-ri-layout-grid-line class="size-5" /></span>
-                    <h3>Choose with clarity</h3>
-                    <p>Compare available products, billing options, and configurations before you order.</p>
+                    <h3>{{ theme('home_benefit_one_title', 'Choose with clarity') }}</h3>
+                    <p>{{ theme('home_benefit_one_text', 'Compare available products, billing options, and configurations before you order.') }}</p>
                 </article>
                 <article class="petal-benefit-card">
                     <span class="petal-benefit-card__icon petal-benefit-card__icon--purple"><x-ri-bill-line class="size-5" /></span>
-                    <h3>Billing made simple</h3>
-                    <p>Keep invoices, payment status, and service details together in your client area.</p>
+                    <h3>{{ theme('home_benefit_two_title', 'Billing made simple') }}</h3>
+                    <p>{{ theme('home_benefit_two_text', 'Keep invoices, payment status, and service details together in your client area.') }}</p>
                 </article>
                 @if (!config('settings.tickets_disabled', false))
                 <article class="petal-benefit-card">
                     <span class="petal-benefit-card__icon petal-benefit-card__icon--green"><x-ri-customer-service-2-line class="size-5" /></span>
-                    <h3>Help close at hand</h3>
-                    <p>Open a support ticket and follow the conversation from your account.</p>
+                    <h3>{{ theme('home_benefit_three_title', 'Help close at hand') }}</h3>
+                    <p>{{ theme('home_benefit_three_text', 'Open a support ticket and follow the conversation from your account.') }}</p>
                 </article>
                 @endif
             </div>
         </div>
     </section>
+    @endif
     @if (filled(theme('home_page_faq', '')))
     <section class="container petal-section petal-faq">
         <div class="petal-section__heading">
             <div>
-                <p class="petal-eyebrow">Good to know</p>
-                <h2>Frequently asked questions.</h2>
+                <p class="petal-eyebrow">{{ theme('home_faq_eyebrow', 'Good to know') }}</p>
+                <h2>{{ theme('home_faq_title', 'Frequently asked questions.') }}</h2>
             </div>
         </div>
         <article class="petal-faq__content prose dark:prose-invert">

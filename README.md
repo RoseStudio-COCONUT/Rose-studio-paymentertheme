@@ -18,14 +18,14 @@ The theme was built against the current Paymenter `master` architecture: Laravel
    ```
 
 3. In Paymenter's admin settings, select **Petal Cloud** as the customer theme.
-4. Set the **Brand Name**, homepage hero text, announcement, optional FAQ, and brand colors in the theme settings. Configure your light and dark logos in Paymenter's existing logo settings; otherwise the theme uses its built-in petal mark. Set the correct `APP_URL` in the application environment.
+4. In the theme settings, customize the **Brand Name**, homepage headline and buttons, hero illustration text, section headings and descriptions, benefit cards, announcement, optional FAQ, and light/dark brand colors. You can also hide the hero illustration, featured products, or benefits section. Configure your light and dark logos in Paymenter's existing logo settings; otherwise the theme uses its built-in petal mark. Set the correct `APP_URL` in the application environment.
 5. Review your product categories, product descriptions, plans, tax, terms, support settings, and payment gateways in Paymenter. The storefront only renders catalog data provided by the application.
 
 For development, run `npm run dev petal-cloud` from the application root. Rebuild after changing theme CSS or JavaScript.
 
 ## Included customer-facing pages
 
-This package includes themed views for the homepage, categories and products, product configuration/checkout, cart, dashboard, services, invoices and invoice transactions, account settings, authentication, and support tickets. The storefront highlights only visible, currently available catalog products, and category pages support instant client-side search and sorting. Optional admin-configured announcements and homepage FAQs help tailor the storefront without editing templates. Dashboard counters and shortcuts use the signed-in customer's actual services, invoices, and tickets. It retains upstream Livewire actions and backend-calculated prices, totals, payment status, and permissions.
+This package includes themed views for the homepage, categories and products, product configuration/checkout, cart, dashboard, services, invoices and invoice transactions, account settings, authentication, and support tickets. The storefront highlights only visible, currently available catalog products, and category pages support instant client-side search and sorting. Homepage copy and section visibility can be customized in Paymenter's theme settings, without editing templates. Optional admin-configured announcements and homepage FAQs are also supported. Dashboard counters and shortcuts use the signed-in customer's actual services, invoices, and tickets. It retains upstream Livewire actions and backend-calculated prices, totals, payment status, and permissions.
 
 The inspected upstream route set does not include standalone order-history or transaction-history pages, and its theme has no separate knowledge-base route. Transactions are displayed on invoice details; no unsupported pages or fabricated customer data were added. Extension-provided service views continue to render through Paymenter's existing extension integration.
 

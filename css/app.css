@@ -223,6 +223,20 @@ footer {
         radial-gradient(ellipse at 14% 12%, hsl(var(--color-secondary) / 0.08), transparent 32rem);
 }
 
+.petal-hero::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background-image:
+        linear-gradient(hsl(var(--color-neutral) / 0.16) 1px, transparent 1px),
+        linear-gradient(90deg, hsl(var(--color-neutral) / 0.16) 1px, transparent 1px);
+    background-position: center top;
+    background-size: 56px 56px;
+    content: "";
+    mask-image: radial-gradient(ellipse at 68% 42%, #000 0%, transparent 72%);
+    pointer-events: none;
+}
+
 .petal-hero__grid {
     position: relative;
     z-index: 1;
@@ -230,6 +244,11 @@ footer {
     grid-template-columns: minmax(0, 1fr) minmax(360px, 0.88fr);
     align-items: center;
     gap: clamp(3rem, 8vw, 7rem);
+}
+
+.petal-hero__grid--single {
+    grid-template-columns: minmax(0, 900px);
+    justify-content: center;
 }
 
 .petal-hero__content {
@@ -1492,6 +1511,10 @@ label {
         gap: 2rem;
     }
 
+    .petal-hero__grid--single {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
     .petal-hero__visual {
         min-height: 360px;
     }
@@ -1523,6 +1546,10 @@ label {
     .petal-hero__grid {
         grid-template-columns: 1fr;
         gap: 1.75rem;
+    }
+
+    .petal-hero__grid--single {
+        gap: 0;
     }
 
     .petal-hero__content {
