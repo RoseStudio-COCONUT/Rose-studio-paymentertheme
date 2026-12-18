@@ -286,53 +286,6 @@ footer {
         inset 0 0 0 4px hsl(var(--color-primary));
 }
 
-/* Public storefront */
-.petal-home {
-    overflow: hidden;
-}
-
-.petal-hero {
-    position: relative;
-    isolation: isolate;
-    padding: clamp(5rem, 10vw, 8.5rem) 0 clamp(4.5rem, 8vw, 7rem);
-    overflow: hidden;
-    background:
-        radial-gradient(ellipse at 74% 46%, hsl(var(--color-primary) / 0.12), transparent 34rem),
-        radial-gradient(ellipse at 14% 12%, hsl(var(--color-secondary) / 0.08), transparent 32rem);
-}
-
-.petal-hero::before {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    background-image:
-        linear-gradient(hsl(var(--color-neutral) / 0.16) 1px, transparent 1px),
-        linear-gradient(90deg, hsl(var(--color-neutral) / 0.16) 1px, transparent 1px);
-    background-position: center top;
-    background-size: 56px 56px;
-    content: "";
-    mask-image: radial-gradient(ellipse at 68% 42%, #000 0%, transparent 72%);
-    pointer-events: none;
-}
-
-.petal-hero__grid {
-    position: relative;
-    z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(360px, 0.88fr);
-    align-items: center;
-    gap: clamp(3rem, 8vw, 7rem);
-}
-
-.petal-hero__grid--single {
-    grid-template-columns: minmax(0, 900px);
-    justify-content: center;
-}
-
-.petal-hero__content {
-    max-width: 660px;
-}
-
 .petal-eyebrow {
     display: flex;
     align-items: center;
@@ -346,56 +299,6 @@ footer {
     text-transform: uppercase;
 }
 
-.petal-eyebrow__dot {
-    width: 0.48rem;
-    height: 0.48rem;
-    border-radius: 50%;
-    background: hsl(var(--color-primary));
-    box-shadow: 0 0 0 4px hsl(var(--color-primary) / 0.13);
-}
-
-.petal-hero h1 {
-    max-width: 12ch;
-    margin: 0;
-    font-size: clamp(3.2rem, 6vw, 5.65rem);
-    font-weight: 720;
-    letter-spacing: -0.075em;
-    line-height: 0.99;
-}
-
-.petal-hero h1 span {
-    color: hsl(var(--color-primary));
-}
-
-.petal-hero__description {
-    max-width: 38rem;
-    margin-top: 1.6rem;
-    color: hsl(var(--color-muted));
-    font-size: clamp(1rem, 1.5vw, 1.12rem);
-    line-height: 1.8;
-}
-
-.petal-hero__description .prose {
-    max-width: none;
-    color: inherit;
-}
-
-.petal-hero__actions {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1.35rem;
-    margin-top: 2rem;
-}
-
-.petal-hero__actions > a:first-child button {
-    min-height: 3.15rem;
-    padding-inline: 1.35rem;
-    border-radius: 0.72rem;
-    box-shadow: 0 8px 24px hsl(var(--color-primary) / 0.22);
-}
-
-.petal-hero__secondary,
 .petal-text-link {
     display: inline-flex;
     align-items: center;
@@ -405,137 +308,11 @@ footer {
     font-weight: 650;
 }
 
-.petal-hero__secondary:hover,
 .petal-text-link:hover {
     color: hsl(var(--color-primary));
 }
 
-.petal-hero__proof {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.35rem;
-    margin-top: 2rem;
-    color: hsl(var(--color-muted));
-    font-size: 0.8rem;
-}
-
-.petal-hero__proof span {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-}
-
-.petal-hero__proof svg {
-    color: hsl(var(--color-success));
-}
-
-.petal-hero__visual {
-    position: relative;
-    display: grid;
-    min-height: 420px;
-    place-items: center;
-}
-
-.petal-orbit {
-    position: absolute;
-    border: 1px solid hsl(var(--color-primary) / 0.14);
-    border-radius: 50%;
-    transform: rotate(-24deg);
-}
-
-.petal-orbit--outer {
-    width: min(39vw, 490px);
-    height: min(31vw, 390px);
-}
-
-.petal-orbit--inner {
-    width: min(31vw, 390px);
-    height: min(24vw, 300px);
-    border-color: hsl(var(--color-secondary) / 0.17);
-    transform: rotate(28deg);
-}
-
-.petal-cloud-card {
-    position: relative;
-    width: min(100%, 410px);
-    padding: 1.15rem;
-    border: 1px solid hsl(var(--color-neutral) / 0.9);
-    border-radius: 1.2rem;
-    background: hsl(var(--color-background-secondary) / 0.94);
-    box-shadow: 0 34px 90px hsl(222 60% 2% / 0.22), 0 0 0 8px hsl(var(--color-background-secondary) / 0.18);
-    transform: rotate(2deg);
-}
-
-.petal-cloud-card__top,
-.petal-cloud-card__row {
-    display: flex;
-    align-items: center;
-}
-
-.petal-cloud-card__top {
-    gap: 0.7rem;
-    min-height: 2rem;
-}
-
-.petal-cloud-mark {
-    display: inline-flex;
-    color: hsl(var(--color-primary));
-}
-
-.petal-cloud-card__label {
-    color: hsl(var(--color-muted));
-    font-size: 0.66rem;
-    font-weight: 750;
-    letter-spacing: 0.13em;
-}
-
-.petal-cloud-card__dots {
-    margin-left: auto;
-    color: hsl(var(--color-muted));
-    letter-spacing: 0.15em;
-}
-
-.petal-cloud-card__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-    padding: 1.8rem 0.35rem 0.35rem;
-}
-
-.petal-cloud-card__caption {
-    color: hsl(var(--color-muted));
-    font-size: 0.77rem;
-}
-
-.petal-cloud-card__title {
-    margin-top: -0.5rem;
-    font-size: 1.65rem;
-    font-weight: 680;
-    letter-spacing: -0.04em;
-}
-
-.petal-cloud-card__rule {
-    height: 1px;
-    margin: 0.25rem 0;
-    background: hsl(var(--color-neutral) / 0.78);
-}
-
-.petal-cloud-card__row {
-    gap: 0.75rem;
-    min-height: 3.25rem;
-    padding: 0.45rem 0.55rem;
-    border-radius: 0.7rem;
-    color: hsl(var(--color-base) / 0.83);
-    font-size: 0.81rem;
-}
-
-.petal-cloud-card__row + .petal-cloud-card__row {
-    border-top: 1px solid hsl(var(--color-neutral) / 0.48);
-}
-
-.petal-cloud-card__icon,
-.petal-category-card__icon,
-.petal-benefit-card__icon {
+.petal-category-card__icon {
     display: inline-grid;
     flex: 0 0 auto;
     width: 2.25rem;
@@ -544,151 +321,6 @@ footer {
     border-radius: 0.7rem;
     color: hsl(var(--color-primary));
     background: hsl(var(--color-primary) / 0.13);
-}
-
-.petal-cloud-card__icon--purple,
-.petal-benefit-card__icon--purple {
-    color: hsl(var(--color-secondary));
-    background: hsl(var(--color-secondary) / 0.13);
-}
-
-.petal-cloud-card__icon--green,
-.petal-benefit-card__icon--green {
-    color: hsl(var(--color-success));
-    background: hsl(var(--color-success) / 0.13);
-}
-
-.petal-float-card {
-    position: absolute;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.72rem 0.9rem;
-    border: 1px solid hsl(var(--color-neutral) / 0.82);
-    border-radius: 0.8rem;
-    background: hsl(var(--color-background-secondary) / 0.96);
-    box-shadow: 0 12px 35px hsl(222 60% 2% / 0.15);
-    color: hsl(var(--color-base) / 0.85);
-    font-size: 0.75rem;
-    font-weight: 600;
-}
-
-.petal-float-card--top {
-    top: 9%;
-    right: -3%;
-}
-
-.petal-float-card--bottom {
-    bottom: 8%;
-    left: -4%;
-}
-
-.petal-hero__fade {
-    position: absolute;
-    z-index: -1;
-    right: -18rem;
-    bottom: -30rem;
-    width: 55rem;
-    height: 45rem;
-    border-radius: 50%;
-    background: hsl(var(--color-primary) / 0.07);
-    filter: blur(110px);
-}
-
-.petal-section {
-    padding-top: clamp(4rem, 7vw, 6.5rem);
-    padding-bottom: clamp(4rem, 7vw, 6.5rem);
-}
-
-.petal-section__heading {
-    display: flex;
-    align-items: end;
-    justify-content: space-between;
-    gap: 2rem;
-    margin-bottom: 1.7rem;
-}
-
-.petal-section__heading .petal-eyebrow {
-    margin-bottom: 0.65rem;
-}
-
-.petal-section__heading h2 {
-    margin: 0;
-    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
-    font-weight: 680;
-    letter-spacing: -0.06em;
-    line-height: 1.1;
-}
-
-.petal-section__heading p:not(.petal-eyebrow) {
-    margin: 0.75rem 0 0;
-    color: hsl(var(--color-muted));
-    font-size: 0.95rem;
-}
-
-.petal-category-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-    gap: 1rem;
-}
-
-.petal-category-card {
-    position: relative;
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-    min-height: 128px;
-    padding: 1.25rem;
-    border: 1px solid hsl(var(--color-neutral) / 0.78);
-    border-radius: 1rem;
-    background: hsl(var(--color-background-secondary) / 0.56);
-}
-
-.petal-category-card:hover {
-    border-color: hsl(var(--color-primary) / 0.48);
-    background: hsl(var(--color-background-secondary));
-    transform: translateY(-2px);
-    box-shadow: 0 14px 36px hsl(222 60% 2% / 0.11);
-}
-
-.petal-category-card__image {
-    width: 3rem;
-    height: 3rem;
-    flex: 0 0 auto;
-    border-radius: 0.75rem;
-    object-fit: cover;
-}
-
-.petal-category-card__body {
-    display: flex;
-    min-width: 0;
-    flex-direction: column;
-    gap: 0.4rem;
-    padding-right: 1.6rem;
-}
-
-.petal-category-card__title {
-    font-size: 1.02rem;
-    font-weight: 680;
-}
-
-.petal-category-card__description {
-    color: hsl(var(--color-muted));
-    font-size: 0.84rem;
-    line-height: 1.6;
-}
-
-.petal-category-card__arrow {
-    position: absolute;
-    top: 1.35rem;
-    right: 1.2rem;
-    color: hsl(var(--color-muted));
-}
-
-.petal-category-card:hover .petal-category-card__arrow {
-    color: hsl(var(--color-primary));
-    transform: translateX(3px);
 }
 
 .petal-empty-catalog {
@@ -705,54 +337,6 @@ footer {
     margin: 0;
 }
 
-.petal-benefits {
-    border-top: 1px solid hsl(var(--color-neutral) / 0.45);
-    border-bottom: 1px solid hsl(var(--color-neutral) / 0.45);
-    background: hsl(var(--color-background-secondary) / 0.36);
-}
-
-.petal-benefit-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.petal-benefit-card {
-    padding: 1.4rem;
-    border: 1px solid hsl(var(--color-neutral) / 0.7);
-    border-radius: 1rem;
-    background: hsl(var(--color-background-secondary) / 0.62);
-}
-
-.petal-benefit-card h3 {
-    margin: 1.1rem 0 0.4rem;
-    font-size: 1rem;
-    font-weight: 680;
-}
-
-.petal-benefit-card p {
-    margin: 0;
-    color: hsl(var(--color-muted));
-    font-size: 0.87rem;
-    line-height: 1.65;
-}
-
-.petal-faq__content {
-    max-width: 860px;
-    padding: clamp(1.25rem, 4vw, 2rem);
-    border: 1px solid hsl(var(--color-neutral) / 0.72);
-    border-radius: 1rem;
-    background: hsl(var(--color-background-secondary) / 0.62);
-}
-
-.petal-faq__content > :first-child {
-    margin-top: 0;
-}
-
-.petal-faq__content > :last-child {
-    margin-bottom: 0;
-}
-
 /* Product discovery and purchase */
 .petal-shop {
     min-height: calc(100vh - 13rem);
@@ -761,31 +345,74 @@ footer {
 
 .petal-shop__header {
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     justify-content: space-between;
     gap: 1.5rem;
-    padding: 1.5rem 0 1.75rem;
-    border-bottom: 1px solid hsl(var(--color-neutral) / 0.62);
+    padding: 1.25rem 0 1.5rem;
+}
+
+.petal-shop__header > div:first-child {
+    min-width: 0;
+    flex: 1;
+    padding: 1.35rem 1.5rem;
+    border: 1px solid hsl(var(--color-neutral) / 0.72);
+    border-inline-start: 3px solid hsl(var(--color-primary));
+    border-radius: 0.85rem;
+    background:
+        radial-gradient(ellipse at 92% 10%, hsl(var(--color-secondary) / 0.09), transparent 28rem),
+        hsl(var(--color-background-secondary) / 0.42);
 }
 
 .petal-shop__header .petal-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
     margin-bottom: 0.65rem;
+}
+
+.petal-shop__eyebrow-mark {
+    width: 0.46rem;
+    height: 0.46rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: hsl(var(--color-primary));
+    box-shadow: 0 0 0 0.22rem hsl(var(--color-primary) / 0.12);
 }
 
 .petal-shop__header h1 {
     margin: 0;
-    font-size: clamp(2rem, 4vw, 3.25rem);
+    max-width: 19ch;
+    font-size: clamp(1.9rem, 3.5vw, 2.8rem);
     font-weight: 720;
-    letter-spacing: -0.065em;
+    letter-spacing: -0.055em;
     line-height: 1.08;
 }
 
-.petal-shop__header p:not(.petal-eyebrow) {
-    max-width: 42rem;
-    margin: 0.7rem 0 0;
+.petal-shop__signals {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid hsl(var(--color-neutral) / 0.55);
+}
+
+.petal-shop__signals > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
     color: hsl(var(--color-muted));
-    font-size: 0.95rem;
-    line-height: 1.6;
+    font-size: 0.75rem;
+    font-weight: 560;
+}
+
+.petal-shop__signals svg {
+    color: hsl(var(--color-primary));
+}
+
+.petal-shop__header > a {
+    margin-inline-start: auto;
 }
 
 .petal-shop__categories {
@@ -793,7 +420,8 @@ footer {
     overflow-x: auto;
     gap: 0.4rem;
     margin: 0.9rem 0 0.25rem;
-    padding-bottom: 0.4rem;
+    padding: 0 0 0.4rem;
+    scrollbar-width: thin;
 }
 
 .petal-shop__categories button {
@@ -828,8 +456,16 @@ footer {
     flex: 0 1 11rem;
 }
 
+.petal-shop__toolbar {
+    margin-top: 0.9rem;
+    padding: 0.7rem;
+    border: 1px solid hsl(var(--color-neutral) / 0.62);
+    border-radius: 0.8rem;
+    background: hsl(var(--color-background-secondary) / 0.38);
+}
+
 .petal-shop__products {
-    margin-top: 1.1rem;
+    margin-top: 0.9rem;
 }
 
 .petal-shop__category {
@@ -845,13 +481,6 @@ footer {
     margin-top: 1.25rem;
 }
 
-.petal-featured-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
-}
-
-.petal-featured-card,
 .petal-product-card {
     min-width: 0;
     overflow: hidden;
@@ -864,19 +493,12 @@ footer {
         box-shadow 180ms ease;
 }
 
-.petal-featured-card {
-    display: flex;
-    flex-direction: column;
-}
-
-.petal-featured-card:hover,
 .petal-product-card:hover {
     transform: translateY(-3px);
     border-color: hsl(var(--color-primary) / 0.48);
     box-shadow: 0 16px 40px hsl(222 60% 2% / 0.14);
 }
 
-.petal-featured-card__media,
 .petal-product-card__media {
     position: relative;
     display: grid;
@@ -888,7 +510,6 @@ footer {
         linear-gradient(135deg, hsl(var(--color-primary) / 0.09), hsl(var(--color-background) / 0.72));
 }
 
-.petal-featured-card__media img,
 .petal-product-card__media img {
     width: 100%;
     height: 100%;
@@ -896,12 +517,10 @@ footer {
     transition: transform 300ms ease;
 }
 
-.petal-featured-card:hover .petal-featured-card__media img,
 .petal-product-card:hover .petal-product-card__media img {
     transform: scale(1.035);
 }
 
-.petal-featured-card__placeholder,
 .petal-product-card__placeholder {
     display: grid;
     width: 4.25rem;
@@ -913,25 +532,6 @@ footer {
     background: hsl(var(--color-primary) / 0.1);
 }
 
-.petal-featured-card__category {
-    position: absolute;
-    right: 0.75rem;
-    bottom: 0.75rem;
-    max-width: calc(100% - 1.5rem);
-    overflow: hidden;
-    padding: 0.35rem 0.6rem;
-    border: 1px solid hsl(var(--color-neutral) / 0.6);
-    border-radius: 999px;
-    background: hsl(var(--color-background) / 0.88);
-    color: hsl(var(--color-base) / 0.88);
-    font-size: 0.69rem;
-    font-weight: 650;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    backdrop-filter: blur(12px);
-}
-
-.petal-featured-card__body,
 .petal-product-card__body {
     display: flex;
     height: auto;
@@ -943,14 +543,6 @@ footer {
     padding: 1.15rem;
 }
 
-.petal-featured-card__heading {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 0.7rem;
-}
-
-.petal-featured-card__heading h3,
 .petal-product-card__body h2 {
     min-width: 0;
     margin: 0;
@@ -959,7 +551,6 @@ footer {
     letter-spacing: -0.035em;
 }
 
-.petal-featured-card__body > p,
 .petal-product-card__body > div:first-child > p {
     display: -webkit-box;
     overflow: hidden;
@@ -1000,7 +591,6 @@ footer {
     color: hsl(var(--color-error));
 }
 
-.petal-featured-card__footer,
 .petal-product-card__footer {
     display: flex;
     align-items: center;
@@ -1010,27 +600,12 @@ footer {
     border-top: 1px solid hsl(var(--color-neutral) / 0.55);
 }
 
-.petal-featured-card__price,
 .petal-product-card__price {
     color: hsl(var(--color-base));
     font-size: 1.08rem;
     font-weight: 720;
     letter-spacing: -0.035em;
     white-space: nowrap;
-}
-
-.petal-featured-card__link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    color: hsl(var(--color-primary));
-    font-size: 0.78rem;
-    font-weight: 680;
-    white-space: nowrap;
-}
-
-.petal-featured-card__link:hover svg {
-    transform: translateX(3px);
 }
 
 .petal-catalog {
@@ -1680,13 +1255,6 @@ footer {
     color: hsl(var(--color-primary));
 }
 
-.petal-dashboard__content > div > section {
-    padding: 1.15rem;
-    border: 1px solid hsl(var(--color-neutral) / 0.6);
-    border-radius: 1rem;
-    background: hsl(var(--color-background-secondary) / 0.32);
-}
-
 .petal-dashboard__columns {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
@@ -2175,30 +1743,8 @@ label {
 }
 
 @media (max-width: 900px) {
-    .petal-hero__grid {
-        grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
-        gap: 2rem;
-    }
-
-    .petal-hero__grid--single {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .petal-hero__visual {
-        min-height: 360px;
-    }
-
-    .petal-featured-grid,
     .petal-product-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .petal-float-card--top {
-        right: -1%;
-    }
-
-    .petal-float-card--bottom {
-        left: -1%;
     }
 }
 
@@ -2207,69 +1753,6 @@ label {
         width: min(100% - 2rem, 1320px);
     }
 
-    .petal-hero {
-        padding-top: 4.3rem;
-        padding-bottom: 4rem;
-    }
-
-    .petal-hero__grid {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
-    }
-
-    .petal-hero__grid--single {
-        gap: 0;
-    }
-
-    .petal-hero__content {
-        max-width: 100%;
-    }
-
-    .petal-hero h1 {
-        max-width: 11ch;
-        font-size: clamp(3rem, 13vw, 4.6rem);
-    }
-
-    .petal-hero__visual {
-        min-height: 350px;
-        margin-inline: 0.5rem;
-    }
-
-    .petal-orbit--outer {
-        width: min(95vw, 440px);
-        height: min(78vw, 340px);
-    }
-
-    .petal-orbit--inner {
-        width: min(78vw, 350px);
-        height: min(62vw, 280px);
-    }
-
-    .petal-cloud-card {
-        width: min(100%, 390px);
-    }
-
-    .petal-float-card--top {
-        top: 1%;
-        right: -2%;
-    }
-
-    .petal-float-card--bottom {
-        bottom: 1%;
-        left: -2%;
-    }
-
-    .petal-section__heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .petal-benefit-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .petal-featured-grid,
     .petal-product-grid {
         grid-template-columns: 1fr;
     }

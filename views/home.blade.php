@@ -38,9 +38,16 @@
     }">
     <header class="petal-shop__header">
         <div>
-            <p class="petal-eyebrow">{{ theme('brand_name', 'Petal Cloud') }} shop</p>
+            <p class="petal-eyebrow">
+                <span class="petal-shop__eyebrow-mark" aria-hidden="true"></span>
+                {{ theme('brand_name', 'Petal Cloud') }} / Catalog
+            </p>
             <h1>{{ theme('shop_title', 'Choose your hosting.') }}</h1>
             <p>{{ theme('shop_description', 'Browse available products and find the right plan for your project.') }}</p>
+            <div class="petal-shop__signals" aria-label="Catalog summary">
+                <span><x-ri-box-3-line class="size-4" aria-hidden="true" /> {{ $shopProducts->count() }} {{ \Illuminate\Support\Str::plural('product', $shopProducts->count()) }}</span>
+                <span><x-ri-folders-line class="size-4" aria-hidden="true" /> {{ $categories->count() }} {{ \Illuminate\Support\Str::plural('category', $categories->count()) }}</span>
+            </div>
         </div>
         @auth
         <a href="{{ route('dashboard') }}" wire:navigate class="petal-dashboard__browse">
@@ -57,10 +64,11 @@
 
     @if ($categories->isNotEmpty())
     <nav class="petal-shop__categories" aria-label="Shop categories">
-        <button type="button" @click="category = ''"
+        <button type="button" @click="category = ''" :aria-pressed="category === ''"
             :class="category === '' ? 'is-active' : ''">All products</button>
         @foreach ($categories as $category)
         <button type="button" @click="category = '{{ $category->id }}'"
+            :aria-pressed="category === '{{ $category->id }}'"
             :class="category === '{{ $category->id }}' ? 'is-active' : ''">
             {{ $category->name }}
         </button>
