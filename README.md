@@ -28,7 +28,7 @@ To review the script before running it, download it first with `curl -fsSLo inst
    ```
 
 3. In Paymenter's admin settings, select **Petal Cloud** as the customer theme.
-4. In the theme settings, customize the **Brand Name**, shop heading, shop description, search placeholder, announcement, and brand colors. Configure your light and dark logos in Paymenter's existing logo settings; otherwise the theme uses its built-in petal mark. Set the correct `APP_URL` in the application environment.
+4. In the theme settings, customize the **Brand Name**, shop heading, shop description, search placeholder, announcement, and brand colors. The default palette is Petal pink with a deep plum dark mode. Existing saved color overrides stay in place after updating; reset the **Primary** and **Primary (Dark)** settings if you want the new pink defaults. Configure your light and dark logos in Paymenter's existing logo settings; otherwise the theme uses its built-in petal mark. Set the correct `APP_URL` in the application environment.
 5. Review your product categories, product descriptions, plans, tax, terms, support settings, and payment gateways in Paymenter. The storefront only renders catalog data provided by the application.
 
 For development, run `npm run dev petal-cloud` from the application root. Rebuild after changing theme CSS or JavaScript.
